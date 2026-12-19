@@ -12,7 +12,7 @@ if (tailwind.status !== 0) process.exit(tailwind.status ?? 1);
 
 for (const file of ['data.js', 'order.js', 'app.js']) cpSync(resolve(root, file), resolve(output, file));
 cpSync(resolve(root, 'images'), resolve(output, 'images'), { recursive: true });
-cpSync(resolve(root, 'public', 'images'), resolve(output, 'images'), { recursive: true });
+cpSync(resolve(root, 'public'), output, { recursive: true });
 writeFileSync(resolve(output, 'index.html'), readFileSync(resolve(root, 'code.html')));
 writeFileSync(resolve(output, '.nojekyll'), '');
 

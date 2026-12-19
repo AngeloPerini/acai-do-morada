@@ -13,16 +13,16 @@ export const business = {
 };
 
 export const products = [
-  { id: 'tradicional', name: 'Açaí Tradicional', description: 'Copo transparente com açaí puro e cremoso, batido na hora com textura realista e sabor intenso.', price: 16.90, image: 'images/image_2.png', alt: 'Copo transparente com Açaí Tradicional puro e cremoso' },
-  { id: 'banana-morango', name: 'Açaí com Banana e Morango', description: 'Açaí cremoso combinado com rodelas de banana doce e morangos frescos fatiados na hora.', price: 21.90, image: 'images/image_3.png', alt: 'Copo de açaí acompanhado de banana em rodelas e morangos frescos' },
-  { id: 'especial', name: 'Açaí Especial', description: 'Camadas generosas de açaí com leite em pó, leite condensado, morango e banana fresca.', price: 24.90, image: 'images/image_4.png', alt: 'Copo de Açaí Especial com leite em pó, leite condensado, morango e banana', badge: 'Mais pedido' },
-  { id: 'crocante', name: 'Açaí Crocante', description: "Açaí cremoso finalizado com Chocobol crocante, M&M's coloridos e leite condensado.", price: 25.90, image: 'images/image_5.png', alt: "Copo de Açaí Crocante com Chocobol, M&M's e leite condensado" }
+  { id: 'tradicional', name: 'Açaí Tradicional', description: 'Copo transparente com açaí puro e cremoso, batido na hora com textura realista e sabor intenso.', price: 16.90, image: 'images/image_2.png', alt: 'Copo transparente com Açaí Tradicional puro e cremoso', toppings: [] },
+  { id: 'banana-morango', name: 'Açaí com Banana e Morango', description: 'Açaí cremoso combinado com rodelas de banana doce e morangos frescos fatiados na hora.', price: 21.90, image: 'images/image_3.png', alt: 'Copo de açaí acompanhado de banana em rodelas e morangos frescos', toppings: ['banana', 'morango'] },
+  { id: 'especial', name: 'Açaí Especial', description: 'Camadas generosas de açaí com leite em pó, leite condensado, morango e banana fresca.', price: 24.90, image: 'images/image_4.png', alt: 'Copo de Açaí Especial com leite em pó, leite condensado, morango e banana', badge: 'Mais pedido', toppings: ['leite-po', 'leite-condensado', 'morango', 'banana'] },
+  { id: 'crocante', name: 'Açaí Crocante', description: "Açaí cremoso finalizado com Chocobol crocante, M&M's coloridos e leite condensado.", price: 25.90, image: 'images/image_5.png', alt: "Copo de Açaí Crocante com Chocobol, M&M's e leite condensado", toppings: ['chocobol', 'mm', 'leite-condensado'] }
 ];
 
 export const sizes = [
-  { id: '300', label: '300 ml', description: 'Dose ideal', price: 15.90 },
-  { id: '500', label: '500 ml', description: 'Mais pedido', price: 21.90 },
-  { id: '700', label: '700 ml', description: 'Tamanho família', price: 27.90 }
+  { id: '300', label: '300 ml', description: 'Dose ideal', price: 15.90, grams: 300 },
+  { id: '500', label: '500 ml', description: 'Mais pedido', price: 21.90, grams: 500 },
+  { id: '700', label: '700 ml', description: 'Tamanho família', price: 27.90, grams: 700 }
 ];
 
 export const toppings = [
@@ -51,5 +51,6 @@ export const orderSettings = {
   defaultToppings: ['banana', 'morango', 'leite-po'],
   includedToppings: 3,
   extraToppingPrice: 2.50,
-  maxQuantity: 20
+  maxQuantity: 20,
+  maxToppingQuantity: 20
 };

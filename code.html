@@ -4,7 +4,12 @@
   <title>Açaí do Morada — Açaí Cremoso &amp; Combinações Irresistíveis</title>
   <meta name="description" content="Açaí artesanal, acompanhamentos e combinações do seu jeito. Monte seu pedido e fale com o Açaí do Morada pelo WhatsApp.">
   <meta name="theme-color" content="#350051">
+  <meta name="application-name" content="Açaí do Morada">
+  <meta name="apple-mobile-web-app-title" content="Açaí do Morada">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="icon" type="image/png" sizes="1254x1254" href="./images/logo-acai-do-morada.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./styles.css">
   <link rel="preload" href="./fonts/alata.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,6 +36,10 @@
           <a href="#monte-seu-acai" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
             <span data-design-text-token="label-lg">Monte seu açaí</span>
           </a>
+          <button id="cart-toggle" type="button" aria-label="Abrir carrinho" aria-controls="cart-drawer" aria-expanded="false" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container border border-lilac-soft/25 text-light-on-primary hover:bg-light-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count" hidden class="absolute -top-1 -right-1 min-w-[20px] h-5 px-gutter-xs rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-sm inline-flex items-center justify-center tabular-nums">0</span>
+          </button>
           <button id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
           </button>
@@ -261,6 +270,10 @@
                 <span id="summary-total" aria-live="polite" class="font-headline text-headline-lg text-tropical-yellow tabular-nums" data-design-text-token="headline-lg">R$ 21,90</span>
               </div>
 
+              <button id="add-custom-order" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-lg shadow-md hover:opacity-95 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                <span>Adicionar ao carrinho</span>
+              </button>
               <a id="whatsapp-checkout-btn" href="https://wa.me/5579998523375" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-lg hover:opacity-95 transition-opacity duration-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
                 <span data-design-text-token="label-lg">Finalizar pedido pelo WhatsApp</span>
@@ -402,6 +415,63 @@
     </a>
 
   </div>
+
+  <div id="cart-overlay" hidden class="fixed inset-0 z-50">
+    <div id="cart-backdrop" class="absolute inset-0 bg-light-on-surface/50"></div>
+    <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" class="absolute top-0 right-0 bottom-0 w-[430px] max-w-full bg-light-surface-container-lowest shadow-2xl flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-light-secondary-container text-light-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span></span>
+          <h2 id="cart-title" class="font-headline text-headline-md text-light-primary">Meu carrinho</h2>
+        </div>
+        <button id="cart-close" type="button" aria-label="Fechar carrinho" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span></button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md bg-light-surface-container-low/60"></div>
+      <div id="cart-empty" hidden class="flex-1 flex flex-col items-center justify-center text-center gap-gutter-lg p-gutter-xl bg-light-surface-container-low/50">
+        <div class="w-24 h-24 rounded-full bg-light-secondary-container text-light-primary inline-flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-headline-lg" aria-hidden="true">shopping_bag</span></div>
+        <div class="flex flex-col gap-gutter-xs max-w-xs">
+          <h3 class="font-headline text-headline-md text-light-primary">Seu carrinho está vazio</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">Escolha um dos nossos copos clássicos ou monte seu açaí do seu jeito com seus acompanhamentos favoritos.</p>
+        </div>
+        <button id="cart-explore" type="button" class="px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-md">Explorar cardápio</button>
+      </div>
+      <div id="cart-footer" hidden class="p-gutter-md sm:p-gutter-lg border-t border-light-outline-variant/40 bg-light-surface-container-lowest flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between text-light-on-surface-variant font-body text-body-md"><span>Subtotal</span><span id="cart-subtotal" class="tabular-nums"></span></div>
+          <div class="flex items-baseline justify-between"><span class="font-headline text-title-lg text-light-primary">Valor total</span><span id="cart-total" aria-live="polite" class="font-headline text-headline-md text-light-primary tabular-nums"></span></div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <a id="cart-checkout" href="https://wa.me/5579998523375" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span><span>Finalizar pedido</span></a>
+          <button id="cart-continue" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md">Continuar comprando</button>
+          <button id="cart-clear" type="button" class="self-center px-gutter-md py-gutter-xs rounded-full text-light-error font-label text-label-md hover:bg-light-error-container">Limpar carrinho</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="cart-edit-overlay" hidden class="fixed inset-0 z-[60] flex items-center justify-center p-gutter-md sm:p-gutter-lg">
+    <div id="cart-edit-backdrop" class="absolute inset-0 bg-light-on-surface/55"></div>
+    <section id="cart-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="cart-edit-title" tabindex="-1" class="relative bg-light-surface-container-lowest rounded-xl shadow-2xl max-w-lg w-full max-h-full overflow-y-auto p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between border-b border-light-outline-variant/40 pb-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <img id="cart-edit-image" alt="" class="w-11 h-11 rounded-lg object-cover">
+          <div class="flex flex-col"><span class="font-label text-label-sm text-light-secondary">Personalizar item</span><h2 id="cart-edit-title" class="font-headline text-headline-md text-light-primary leading-tight">Editar produto</h2></div>
+        </div>
+        <button id="cart-edit-close" type="button" aria-label="Fechar edição" class="w-11 h-11 rounded-full bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span></button>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-primary">Tamanho do copo</span><div id="cart-edit-sizes" class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Tamanho do copo"></div></div>
+        <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-primary">Acompanhamentos selecionados</span><span id="cart-edit-policy" class="font-label text-label-sm text-light-on-surface-variant"></span><div id="cart-edit-toppings" class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Acompanhamentos"></div></div>
+        <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-primary">Complementos extras</span><div id="cart-edit-addons" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs" role="group" aria-label="Complementos"></div></div>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant/40">
+          <div class="flex items-center gap-gutter-sm"><span class="font-label text-label-md text-light-on-surface">Quantidade</span><div class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low rounded-full p-gutter-xs"><button id="cart-edit-decrease" type="button" aria-label="Diminuir quantidade" class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span></button><span id="cart-edit-quantity" class="px-gutter-sm font-title text-title-md text-light-primary tabular-nums">1</span><button id="cart-edit-increase" type="button" aria-label="Aumentar quantidade" class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span></button></div></div>
+          <div class="flex flex-col items-end"><span class="font-label text-label-sm text-light-on-surface-variant">Novo preço</span><span id="cart-edit-total" aria-live="polite" class="font-headline text-headline-md text-light-primary tabular-nums"></span></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/40"><button id="cart-edit-cancel" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-lg">Cancelar</button><button id="cart-edit-save" type="button" class="px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm">Salvar alterações</button></div>
+    </section>
+  </div>
+  <p id="cart-feedback" role="status" class="sr-only"></p>
 
   <noscript><p class="p-gutter-lg text-center">Ative o JavaScript para montar seu pedido. Para pedir diretamente, <a class="underline" href="https://wa.me/5579998523375">fale pelo WhatsApp</a>.</p></noscript>
   <script type="module" src="./app.js"></script>

@@ -17,6 +17,7 @@ export default defineConfig({
         assetFileNames: asset => {
           const name = asset.names?.[0] || '';
           if (name === 'logo-acai-do-morada.png') return 'images/[name]-[hash][extname]';
+          if (['favicon.ico', 'favicon.png', 'apple-touch-icon.png'].includes(name)) return '[name][extname]';
           if (name.endsWith('.png')) return 'images/[name][extname]';
           if (name.endsWith('.woff2')) return 'fonts/[name][extname]';
           return 'assets/[name]-[hash][extname]';
@@ -28,6 +29,7 @@ export default defineConfig({
     name: 'preserve-original-static-assets',
     closeBundle() {
       for (const directory of ['images', 'fonts']) cpSync(resolve(root, directory), resolve(output, directory), { recursive: true });
+      for (const file of ['favicon.ico', 'favicon.png', 'apple-touch-icon.png']) cpSync(resolve(root, file), resolve(output, file));
       cpSync(resolve(root, '.nojekyll'), resolve(output, '.nojekyll'));
     }
   }]

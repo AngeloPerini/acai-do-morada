@@ -11,7 +11,7 @@ test('produtos, imagens, links e fontes são carregados sem erro', async ({ page
   await page.goto('/');
   await expect(page.locator('#products-grid article')).toHaveCount(4);
   await expect(page.locator('#ingredients-grid article')).toHaveCount(11);
-  for (const image of await page.locator('img').all()) {
+  for (const image of await page.locator('body > div:first-child img').all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0)).toBe(true);
   }
@@ -22,7 +22,7 @@ test('produtos, imagens, links e fontes são carregados sem erro', async ({ page
     return families.map(family => document.fonts.check(family));
   });
   expect(fonts).toEqual([true, true, true]);
-  expect(await page.locator('img').count()).toBe(19);
+  expect(await page.locator('body > div:first-child img').count()).toBe(19);
   expect(errors).toEqual([]);
   expect(failures).toEqual([]);
   for (const link of await page.locator('a').all()) {
@@ -62,7 +62,7 @@ test('logo oficial carrega no cabeçalho, rodapé e favicon sem distorção', as
     context.drawImage(image, 0, 0);
     return context.getImageData(0, 0, 1, 1).data[3];
   })).toBe(0);
-  const favicon = page.locator('link[rel="icon"]');
+  const favicon = page.locator('link[rel="icon"][sizes="1254x1254"]');
   await expect(favicon).toHaveAttribute('type', 'image/png');
   await expect(favicon).toHaveAttribute('sizes', '1254x1254');
   const faviconUrl = new URL(await favicon.getAttribute('href'), page.url());
@@ -70,6 +70,12 @@ test('logo oficial carrega no cabeçalho, rodapé e favicon sem distorção', as
   const response = await page.request.get(faviconUrl.href);
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('image/png');
+  for (const path of ['favicon.ico', 'favicon.png', 'apple-touch-icon.png']) {
+    const icon = await page.request.get(new URL(path, page.url()).href);
+    expect(icon.status()).toBe(200);
+    expect(icon.headers()['content-type']).toMatch(path.endsWith('.ico') ? /image\/x-icon/ : /image\/png/);
+  }
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('sizes', '180x180');
   expect(await page.locator('header img').getAttribute('src')).toBe(await favicon.getAttribute('href'));
   expect(await page.locator('body > div > footer img').getAttribute('src')).toBe(await favicon.getAttribute('href'));
 });
@@ -88,14 +94,98 @@ test('caminhos relativos funcionam sob um subdiretório do GitHub Pages', async 
     expect(await page.locator('#summary-total').textContent()).toBe('R$ 21,90');
     expect((await page.request.get(`http://127.0.0.1:${port}/acai-do-morada/fonts/alata.woff2`)).status()).toBe(200);
     expect((await page.request.get(`http://127.0.0.1:${port}/acai-do-morada/images/logo-acai-do-morada.png`)).status()).toBe(200);
+    expect((await page.request.get(`http://127.0.0.1:${port}/acai-do-morada/favicon.ico`)).status()).toBe(200);
   } finally { child.kill(); }
+});
+
+test('carrinho vazio, adição, edição independente, remoção, persistência e WhatsApp', async ({ page, context }) => {
+  await page.goto('/');
+  const toggle = page.locator('#cart-toggle');
+  await toggle.click();
+  await expect(page.getByText('Seu carrinho está vazio')).toBeVisible();
+  await page.getByRole('button', { name: 'Explorar cardápio' }).click();
+  await page.getByRole('button', { name: 'Quero esse: Açaí Tradicional' }).click();
+  await page.locator('#cart-close').click();
+  await page.locator('[data-size-id="300"]').click();
+  await page.locator('#add-custom-order').click();
+  await expect(page.locator('#cart-items article')).toHaveCount(2);
+  await expect(page.locator('#cart-total')).toHaveText('R$ 32,80');
+  await page.locator('#cart-close').click();
+  await page.locator('[data-size-id="500"]').click();
+  await page.locator('#add-custom-order').click();
+  await page.locator('#cart-close').click();
+  await page.locator('[data-topping="morango"]').click();
+  await page.locator('[data-topping="chocobol"]').click();
+  await page.locator('#add-custom-order').click();
+  await expect(page.locator('#cart-items article')).toHaveCount(4);
+  await expect(page.locator('#cart-count')).toHaveText('4');
+  const cards = page.locator('#cart-items article');
+  await cards.nth(2).getByRole('button', { name: 'Editar copo 3' }).click();
+  await expect(page.locator('#cart-edit-dialog')).toBeVisible();
+  await page.locator('#cart-edit-toppings [data-edit-topping="banana"]').click();
+  await page.locator('#cart-edit-toppings [data-edit-topping="granola"]').click();
+  await page.locator('#cart-edit-toppings [data-edit-topping-quantity="granola"][data-delta="1"]').click();
+  await page.locator('#cart-edit-increase').click();
+  await page.locator('#cart-edit-save').click();
+  await expect(cards.nth(2)).toContainText('Granola ×2');
+  await expect(cards.nth(2)).toContainText('R$ 48,80');
+  await expect(cards.nth(3)).toContainText('Chocobol');
+  await expect(cards.nth(3)).not.toContainText('Granola');
+  await expect(page.locator('#cart-total')).toHaveText('R$ 103,50');
+  await page.reload();
+  await expect(page.locator('#cart-count')).toHaveText('5');
+  await toggle.click();
+  await expect(cards).toHaveCount(4);
+  const checkout = new URL(await page.locator('#cart-checkout').getAttribute('href'));
+  expect(checkout.origin + checkout.pathname).toBe(whatsapp);
+  const message = checkout.searchParams.get('text');
+  expect(message).toContain('Copo 1: Açaí Tradicional (500 ml)');
+  expect(message).toContain('Copo 2: Açaí de 300 ml');
+  expect(message).toContain('Quantidade de açaí: 1000 g');
+  expect(message).toContain('Granola (quantidade: 2 por copo)');
+  expect(message).toContain('Subtotal do copo: R$ 48,80');
+  expect(message).toContain('Valor total: R$ 103,50');
+  await context.route('https://wa.me/**', route => route.fulfill({ status: 200, body: 'WhatsApp' }));
+  const popupPromise = page.waitForEvent('popup');
+  await page.locator('#cart-checkout').click();
+  const popup = await popupPromise;
+  expect(popup.url()).toContain('wa.me/5579998523375');
+  await popup.close();
+  await cards.nth(0).getByRole('button', { name: 'Remover copo 1' }).click();
+  await expect(cards).toHaveCount(3);
+  await expect(page.locator('#cart-total')).toHaveText('R$ 86,60');
+  await page.locator('#cart-clear').click();
+  await expect(page.getByText('Seu carrinho está vazio')).toBeVisible();
+  await expect(page.locator('#cart-count')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#cart-count')).toBeHidden();
+  await toggle.click();
+  await expect(page.getByText('Seu carrinho está vazio')).toBeVisible();
+});
+
+test('carrinho e edição são acessíveis no mobile e fecham por Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Quero esse: Açaí Especial' }).click();
+  const drawer = page.locator('#cart-drawer');
+  expect(await drawer.evaluate(element => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height }))).toEqual({ width: 320, height: 740 });
+  await page.getByRole('button', { name: 'Editar copo 1' }).click();
+  await expect(page.locator('#cart-edit-title')).toContainText('Açaí Especial');
+  await page.locator('#cart-edit-toppings [data-edit-topping="morango"]').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#cart-edit-overlay')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Editar copo 1' })).toBeFocused();
+  await expect(page.locator('#cart-items')).toContainText('Morangos frescos');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#cart-overlay')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Quero esse: Açaí Especial' })).toBeFocused();
 });
 
 test('cada produto e botão de contato tem mensagem própria', async ({ page, context }) => {
   await page.goto('/');
   const products = ['Açaí Tradicional', 'Açaí com Banana e Morango', 'Açaí Especial', 'Açaí Crocante'];
   for (const [index, product] of products.entries()) {
-    const link = page.locator('[data-product-order]').nth(index);
+    const link = page.locator('[data-product-whatsapp]').nth(index);
     const url = new URL(await link.getAttribute('href'));
     expect(url.origin + url.pathname).toBe(whatsapp);
     expect(url.searchParams.get('text')).toContain(product);
