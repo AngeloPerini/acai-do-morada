@@ -1,0 +1,24 @@
+{
+  "name": "acai-do-morada",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && vite build",
+    "dev": "npm run build && node scripts/server.mjs",
+    "start": "npm run dev",
+    "test": "node --test tests/order.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@fontsource/alata": "^5.2.6",
+    "@fontsource/instrument-sans": "^5.2.8",
+    "@fontsource/source-code-pro": "^5.2.6",
+    "@playwright/test": "^1.56.0",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.10",
+    "material-symbols": "^0.35.0",
+    "tailwindcss": "^3.4.17",
+    "vite": "^7.3.1"
+  }
+}

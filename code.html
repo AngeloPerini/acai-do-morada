@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Açaí do Morada — Açaí Cremoso &amp; Combinações Irresistíveis</title>
+  <meta name="description" content="Açaí artesanal, acompanhamentos e combinações do seu jeito. Monte seu pedido e fale com o Açaí do Morada pelo WhatsApp.">
+  <meta name="theme-color" content="#350051">
+  <link rel="icon" type="image/png" sizes="768x768" href="./images/logo-acai-do-morada.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preload" href="./fonts/alata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary border-b border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <a href="#topo" aria-label="Açaí do Morada — início" class="inline-flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tropical-yellow rounded-full">
+          <img src="./images/logo-acai-do-morada.png" alt="Açaí do Morada" width="768" height="768" class="brand-logo-header block object-contain" fetchpriority="high">
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#cardapio" class="font-label text-label-lg text-lilac-soft hover:text-tropical-yellow transition-colors duration-state-change">Cardápio</a>
+          <a href="#acompanhamentos" class="font-label text-label-lg text-lilac-soft hover:text-tropical-yellow transition-colors duration-state-change">Acompanhamentos</a>
+          <a href="#monte-seu-acai" class="font-label text-label-lg text-lilac-soft hover:text-tropical-yellow transition-colors duration-state-change">Monte seu açaí</a>
+          <a href="#delivery" class="font-label text-label-lg text-lilac-soft hover:text-tropical-yellow transition-colors duration-state-change">Delivery</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#monte-seu-acai" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+            <span data-design-text-token="label-lg">Monte seu açaí</span>
+          </a>
+          <button id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div id="mobile-menu" hidden class="md:hidden bg-light-primary-container px-gutter-lg py-gutter-md border-t border-light-on-primary/10">
+        <nav aria-label="Menu mobile" class="flex flex-col gap-gutter-md">
+          <a href="#cardapio" class="font-label text-label-lg text-light-on-primary py-gutter-xs">Cardápio</a>
+          <a href="#acompanhamentos" class="font-label text-label-lg text-light-on-primary py-gutter-xs">Acompanhamentos</a>
+          <a href="#monte-seu-acai" class="font-label text-label-lg text-light-on-primary py-gutter-xs">Monte seu açaí</a>
+          <a href="#delivery" class="font-label text-label-lg text-light-on-primary py-gutter-xs">Delivery</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo" class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section class="relative overflow-hidden bg-light-primary text-light-on-primary">
+        <!-- Discrete purple geometric accents -->
+        <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-light-primary-container opacity-60"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-light-secondary opacity-25"></div>
+
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg items-start">
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-lilac-soft border border-lilac-soft/20">
+              <span class="material-symbols-outlined text-label-lg text-tropical-yellow" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Açaí artesanal batido na hora</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
+              Seu momento mais gostoso começa aqui!
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-lilac-soft max-w-xl text-pretty">
+              Açaí cremoso, acompanhamentos irresistíveis e combinações feitas do seu jeito.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-whatsapp -->
+              <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20A%C3%A7a%C3%AD%20do%20Morada%20e%20quero%20pedir%20meu%20a%C3%A7a%C3%AD!" target="_blank" rel="noopener noreferrer" data-whatsapp="hero" data-component-id="button-whatsapp" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Peça agora pelo WhatsApp</span>
+              </a>
+
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#monte-seu-acai" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-lg">Monte seu açaí</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-md text-lilac-soft">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-tropical-yellow" aria-hidden="true">verified</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">100% polpa selecionada</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-tropical-yellow" aria-hidden="true">delivery_dining</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Entrega geladinha</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-tropical-yellow" aria-hidden="true">star</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Monte em camadas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-md">
+              <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-lilac-soft/20 bg-light-primary-container">
+                <img src="images/image_1.png" alt="Copo transparente cheio de açaí cremoso em camadas com banana, morango, leite em pó e leite condensado" class="w-full aspect-[3/4] object-cover">
+              </div>
+              <div class="absolute -bottom-4 left-4 right-4 sm:left-auto sm:right-4 bg-light-surface-container-lowest text-light-on-surface rounded-lg px-gutter-md py-gutter-sm shadow-xl flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded-full bg-tropical-yellow text-on-tropical-yellow inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-title text-label-lg text-light-primary" data-design-text-token="label-lg">Copo em Camadas</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Banana, morango, leite em pó e leite condensado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Seção de Produtos -->
+      <section id="cardapio" class="py-section lg:py-20 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md reveal-on-scroll">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-label text-label-md text-light-secondary uppercase tracking-wider" data-design-text-token="label-md">Nossos Clássicos</span>
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-primary text-balance" data-design-text-token="display-md">
+                Escolha o seu copo favorito
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Receitas equilibradas, textura ultracremosa e ingredientes frescos prontos para pedir em um clique.
+              </p>
+            </div>
+            <a href="#monte-seu-acai" class="font-label text-label-lg text-light-secondary hover:text-light-primary inline-flex items-center gap-gutter-xs shrink-0">
+              <span data-design-text-token="label-lg">Ou personalize do zero</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch reveal-on-scroll">
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Seção de Acompanhamentos Individuais -->
+      <section id="acompanhamentos" class="py-section lg:py-20 bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mx-auto text-center items-center reveal-on-scroll">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">
+              Ingredientes individuais
+            </span>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-primary text-balance" data-design-text-token="display-md">
+              Complete seu açaí do seu jeito!
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Escolha seus acompanhamentos favoritos e transforme cada copo em uma experiência única.
+            </p>
+          </div>
+
+          <div id="ingredients-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-gutter-md reveal-on-scroll">
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Monte seu próprio açaí (Interactive Customizer) -->
+      <section id="monte-seu-acai" class="py-section lg:py-20 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl reveal-on-scroll">
+            <span class="font-label text-label-md text-light-secondary uppercase tracking-wider" data-design-text-token="label-md">Personalizador de Pedidos</span>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-primary text-balance" data-design-text-token="display-md">
+              Monte seu próprio açaí
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Escolha o tamanho do copo, a quantidade, seus acompanhamentos favoritos e finalize direto no WhatsApp.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start reveal-on-scroll">
+            <!-- Left Controls -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-xl bg-light-surface-container-lowest rounded-xl p-gutter-lg md:p-gutter-xl shadow-sm border border-light-outline-variant/40">
+
+              <!-- Step 1: Tamanho do copo -->
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">1. Escolha o tamanho do copo</h3>
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Obrigatório</span>
+                </div>
+                <div id="size-options" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" role="group" aria-label="Tamanho do copo">
+                </div>
+              </div>
+
+              <!-- Step 2: Quantidade de açaí -->
+              <div class="flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">2. Quantidade de copos</h3>
+                <div class="inline-flex items-center gap-gutter-md bg-light-surface-container-low rounded-full p-gutter-xs self-start border border-light-outline-variant/40">
+                  <button id="qty-decrease" type="button" aria-label="Diminuir quantidade" class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-primary inline-flex items-center justify-center hover:bg-lilac-soft transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="qty-value" aria-live="polite" class="font-title text-title-lg text-light-primary tabular-nums px-gutter-md" data-design-text-token="title-lg">1</span>
+                  <button id="qty-increase" type="button" aria-label="Aumentar quantidade" class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:bg-light-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 3: Acompanhamentos -->
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">3. Selecione os acompanhamentos</h3>
+                  <span id="toppings-policy" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Até 3 inclusos • extras + R$ 2,50</span>
+                </div>
+                <div id="toppings-options" class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Acompanhamentos">
+                </div>
+              </div>
+
+              <!-- Step 4: Complementos extras -->
+              <div class="flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">4. Adicionar complementos especiais</h3>
+                <div id="addons-options" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" role="group" aria-label="Complementos">
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Order Summary -->
+            <aside aria-label="Resumo do pedido" class="lg:col-span-5 bg-light-primary text-light-on-primary rounded-xl p-gutter-lg md:p-gutter-xl shadow-xl flex flex-col gap-gutter-lg lg:sticky lg:top-28">
+              <div class="flex items-center justify-between gap-gutter-sm border-b border-lilac-soft/20 pb-gutter-md">
+                <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Resumo do pedido</h3>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-sm">
+                  Feito na hora
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-lilac-soft">Tamanho do copo</span>
+                  <span id="summary-size" class="font-title text-title-md text-light-on-primary">500 ml</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-md text-lilac-soft">Quantidade</span>
+                  <span id="summary-qty" class="font-title text-title-md text-light-on-primary tabular-nums">1 copo</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-body-md text-lilac-soft">Acompanhamentos</span>
+                  <p id="summary-toppings" class="font-label text-label-md text-light-on-primary text-pretty">
+                    Banana em rodelas, Morangos frescos, Leite em pó
+                  </p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-body-md text-lilac-soft">Complementos extras</span>
+                  <p id="summary-addons" class="font-label text-label-md text-light-on-primary text-pretty">
+                    Nenhum complemento extra
+                  </p>
+                </div>
+              </div>
+
+              <div class="border-t border-lilac-soft/20 pt-gutter-md flex items-baseline justify-between gap-gutter-sm">
+                <span class="font-body text-body-lg text-lilac-soft">Total estimado</span>
+                <span id="summary-total" aria-live="polite" class="font-headline text-headline-lg text-tropical-yellow tabular-nums" data-design-text-token="headline-lg">R$ 21,90</span>
+              </div>
+
+              <a id="whatsapp-checkout-btn" href="https://wa.me/5579998523375" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-lg hover:opacity-95 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Finalizar pedido pelo WhatsApp</span>
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Diferenciais -->
+      <section id="diferenciais" class="py-section lg:py-20 bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl mx-auto text-center items-center reveal-on-scroll">
+            <span class="font-label text-label-md text-light-secondary uppercase tracking-wider" data-design-text-token="label-md">Por que escolher o Açaí do Morada</span>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-primary text-balance" data-design-text-token="display-md">
+              Qualidade que você sente na primeira colherada
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch reveal-on-scroll">
+            <article class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/30 flex flex-col gap-gutter-md">
+              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">icecream</span>
+              </span>
+              <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Açaí cremoso e de qualidade</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Polpa pura de alta densidade, batida no ponto certo para garantir textura aveludada sem cristais de gelo.
+              </p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/30 flex flex-col gap-gutter-md">
+              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">eco</span>
+              </span>
+              <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Ingredientes selecionados</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Frutas frescas cortadas diariamente e acompanhamentos de marcas reconhecidas pelo sabor e crocância.
+              </p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/30 flex flex-col gap-gutter-md">
+              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">layers</span>
+              </span>
+              <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Combinações personalizadas</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Você escolhe o tamanho, as camadas e cada complemento para criar o copo exatamente como imaginou.
+              </p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/30 flex flex-col gap-gutter-md">
+              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+              </span>
+              <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Preparado especialmente para você</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Cada pedido é montado na hora com embalagem térmica segura para chegar perfeito até a sua mesa.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Seção de Delivery -->
+      <section id="delivery" class="py-section lg:py-20 bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <div class="bg-light-primary-container text-light-on-primary rounded-xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 items-center reveal-on-scroll">
+            <div class="lg:col-span-7 p-gutter-xl md:p-12 flex flex-col gap-gutter-lg items-start">
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-md">
+                Delivery Açaí do Morada
+              </span>
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">
+                Seu açaí favorito sem sair de casa!
+              </h2>
+              <p class="font-body text-body-lg text-lilac-soft max-w-xl text-pretty" data-design-text-token="body-lg">
+                Escolha sua combinação, faça seu pedido e receba onde estiver.
+              </p>
+              <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20para%20entrega%20no%20A%C3%A7a%C3%AD%20do%20Morada." target="_blank" rel="noopener noreferrer" data-whatsapp="delivery" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-lg hover:opacity-95 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Pedir pelo WhatsApp</span>
+              </a>
+            </div>
+            <div class="lg:col-span-5 h-full">
+              <img src="images/image_17.png" alt="Dois copos de açaí em embalagem de delivery prontos para entrega" class="w-full h-full min-h-[280px] object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. Rodapé -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center">
+            <img src="./images/logo-acai-do-morada.png" alt="Açaí do Morada" width="768" height="768" class="brand-logo-footer block object-contain" loading="lazy">
+          </div>
+          <p class="font-body text-body-md text-lilac-soft text-pretty">
+            Açaí artesanal cremoso, ingredientes selecionados e combinações feitas do seu jeito.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-lg text-tropical-yellow">Contato</h3>
+          <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Quero%20conversar%20com%20o%20A%C3%A7a%C3%AD%20do%20Morada." target="_blank" rel="noopener noreferrer" data-whatsapp="contact" class="inline-flex self-start items-center gap-gutter-sm rounded-full border border-lilac-soft/40 px-gutter-md py-gutter-sm font-body text-body-md text-lilac-soft hover:text-light-on-primary hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span class="flex flex-col"><span>Conversar pelo WhatsApp</span><span>(79) 99852-3375</span></span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-lg text-tropical-yellow">Endereço</h3>
+          <p class="font-body text-body-md text-lilac-soft">
+            Rua B, 1523
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-lg text-tropical-yellow">Delivery</h3>
+          <p class="font-body text-body-md text-lilac-soft text-pretty">
+            Entregas em embalagem térmica. Consulte a disponibilidade e o prazo diretamente pelo WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div class="border-t border-lilac-soft/15">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-lg pb-24 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-lilac-soft font-label text-label-sm">
+          <span>© 2026 Açaí do Morada. Todos os direitos reservados.</span>
+          <span>Pedidos online com atendimento direto no WhatsApp</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20A%C3%A7a%C3%AD%20do%20Morada!" target="_blank" rel="noopener noreferrer" data-whatsapp="floating" aria-label="Pedir pelo WhatsApp" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-2xl hover:scale-105 transition-transform duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+      <span class="hidden sm:inline" data-design-text-token="label-lg">Pedir no WhatsApp</span>
+    </a>
+
+  </div>
+
+  <noscript><p class="p-gutter-lg text-center">Ative o JavaScript para montar seu pedido. Para pedir diretamente, <a class="underline" href="https://wa.me/5579998523375">fale pelo WhatsApp</a>.</p></noscript>
+  <script type="module" src="./app.js"></script>
+
+</body></html>
