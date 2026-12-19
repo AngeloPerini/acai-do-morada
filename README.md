@@ -20,7 +20,7 @@ Abra `http://localhost:4173/`. `npm run build` gera a versão publicável em `di
 - `order.js`: cálculo de valores e mensagens; `app.js`: renderização e interações.
 - `styles.css` e `tailwind.config.cjs`: estilos e tokens do Stitch; fontes e ícones são empacotados localmente.
 - `images/`: 17 imagens originais do Stitch, sem substituições.
-- `public/images/logo-acai-do-morada.png`: logomarca oficial original, usada no cabeçalho, rodapé e favicon.
+- `public/images/logo-acai-do-morada.png`: logomarca oficial original de 1254 × 1254 pixels, com fundo transparente, usada no cabeçalho, rodapé e favicon.
 - `scripts/`: build e servidor local estático; `tests/`: testes unitários e de navegador.
 - `vite.config.js`: empacotamento Vite com base relativa no ambiente local e `/acai-do-morada/` no workflow de publicação.
 - `.github/workflows/pages.yml`: build, testes e publicação automática na branch `main`.

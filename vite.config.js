@@ -16,6 +16,7 @@ export default defineConfig({
       output: {
         assetFileNames: asset => {
           const name = asset.names?.[0] || '';
+          if (name === 'logo-acai-do-morada.png') return 'images/[name]-[hash][extname]';
           if (name.endsWith('.png')) return 'images/[name][extname]';
           if (name.endsWith('.woff2')) return 'fonts/[name][extname]';
           return 'assets/[name]-[hash][extname]';

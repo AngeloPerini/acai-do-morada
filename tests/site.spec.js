@@ -15,8 +15,13 @@ test('produtos, imagens, links e fontes são carregados sem erro', async ({ page
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0)).toBe(true);
   }
-  await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.fonts.check('16px Alata') && document.fonts.check('16px "Instrument Sans"') && document.fonts.check('16px "Material Symbols Outlined"'))).toBe(true);
+  const fonts = await page.evaluate(async () => {
+    const families = ['16px Alata', '16px "Instrument Sans"', '16px "Material Symbols Outlined"'];
+    await Promise.all(families.map(family => document.fonts.load(family)));
+    await document.fonts.ready;
+    return families.map(family => document.fonts.check(family));
+  });
+  expect(fonts).toEqual([true, true, true]);
   expect(await page.locator('img').count()).toBe(19);
   expect(errors).toEqual([]);
   expect(failures).toEqual([]);
@@ -43,19 +48,30 @@ test('logo oficial carrega no cabeçalho, rodapé e favicon sem distorção', as
   await expect(logos).toHaveCount(2);
   for (const logo of await logos.all()) {
     await logo.scrollIntoViewIfNeeded();
-    await expect.poll(() => logo.evaluate(image => image.complete && image.naturalWidth === 768 && image.naturalHeight === 768)).toBe(true);
+    await expect.poll(() => logo.evaluate(image => image.complete && image.naturalWidth === 1254 && image.naturalHeight === 1254)).toBe(true);
     const proportions = await logo.evaluate(image => ({ width: image.clientWidth, height: image.clientHeight, fit: getComputedStyle(image).objectFit }));
     expect(proportions.width).toBe(proportions.height);
     expect(proportions.fit).toBe('contain');
-    expect(new URL(await logo.getAttribute('src'), page.url()).pathname).toMatch(/\/images\/logo-acai-do-morada\.png$/);
+    expect(new URL(await logo.getAttribute('src'), page.url()).pathname).toMatch(/\/images\/logo-acai-do-morada(?:-[A-Za-z0-9_-]+)?\.png$/);
   }
+  expect(await logos.first().evaluate(image => {
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    return context.getImageData(0, 0, 1, 1).data[3];
+  })).toBe(0);
   const favicon = page.locator('link[rel="icon"]');
   await expect(favicon).toHaveAttribute('type', 'image/png');
+  await expect(favicon).toHaveAttribute('sizes', '1254x1254');
   const faviconUrl = new URL(await favicon.getAttribute('href'), page.url());
-  expect(faviconUrl.pathname).toMatch(/\/images\/logo-acai-do-morada\.png$/);
+  expect(faviconUrl.pathname).toMatch(/\/images\/logo-acai-do-morada(?:-[A-Za-z0-9_-]+)?\.png$/);
   const response = await page.request.get(faviconUrl.href);
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('image/png');
+  expect(await page.locator('header img').getAttribute('src')).toBe(await favicon.getAttribute('href'));
+  expect(await page.locator('body > div > footer img').getAttribute('src')).toBe(await favicon.getAttribute('href'));
 });
 
 test('caminhos relativos funcionam sob um subdiretório do GitHub Pages', async ({ page }, testInfo) => {
