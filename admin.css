@@ -1,0 +1,42 @@
+@import "./base.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-gutter-xs min-h-11 px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change; }
+  .btn-primary { @apply btn bg-light-primary text-light-on-primary hover:bg-light-primary-container; }
+  .btn-soft { @apply btn bg-light-secondary-container text-light-primary hover:bg-lilac-soft; }
+  .btn-danger { @apply btn bg-light-error text-light-on-error hover:opacity-90; }
+  .btn-icon { @apply inline-flex items-center justify-center w-11 h-11 rounded-lg text-light-primary hover:bg-light-secondary-container transition-colors duration-state-change; }
+  .card { @apply bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/40 shadow-sm; }
+  .field { @apply flex flex-col gap-gutter-xs font-label text-label-md text-light-on-surface min-w-0; }
+  .field input:not([type="checkbox"]):not([type="file"]), .field select, .field textarea { @apply w-full min-h-11 rounded-lg border-light-outline-variant font-body font-normal text-[16px] focus:border-light-primary focus:ring-light-primary disabled:bg-light-surface-container disabled:text-light-on-surface-variant; }
+  .hint { @apply font-body text-label-md font-normal text-light-on-surface-variant; }
+  .badge { @apply inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm; }
+  .badge-on { @apply badge bg-light-tertiary-container text-light-on-tertiary-container; }
+  .badge-off { @apply badge bg-light-surface-container-high text-light-on-surface-variant; }
+  .badge-warn { @apply badge bg-tropical-yellow/30 text-on-tropical-yellow; }
+  .nav-link { @apply flex items-center gap-gutter-sm min-h-11 px-gutter-md py-gutter-sm rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change; }
+  .nav-link[aria-current="page"] { @apply bg-light-secondary-container text-light-primary; }
+}
+
+/* Lista em linhas no computador e em blocos no celular, com qualquer quantidade de itens. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px; }
+.row-main { flex: 1 1 260px; min-width: 0; }
+.row-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; flex: 1 1 260px; min-width: 0; }
+.row-actions { display: flex; align-items: center; margin-left: auto; }
+.card-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 244px), 1fr)); }
+.row-main *, .card-grid * { overflow-wrap: anywhere; }
+
+dialog { width: min(100% - 24px, 560px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 24px; background: #fff; color: inherit; box-shadow: 0 24px 60px rgb(27 27 31 / .3); }
+dialog::backdrop { background: rgb(27 27 31 / .5); }
+.drawer { position: fixed; inset: 0 auto 0 0; z-index: 40; width: 280px; max-width: 86vw; transform: translateX(-100%); visibility: hidden; transition: transform 180ms, visibility 180ms; }
+.drawer.is-open { transform: none; visibility: visible; }
+@media (min-width: 1024px) { .drawer { width: 256px; transform: none; visibility: visible; } }
+.toast { position: fixed; z-index: 60; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); translate: -50% 0; max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 20px; background: #350051; color: #fff; font-weight: 600; font-size: 15px; box-shadow: 0 12px 30px rgb(53 0 81 / .35); }
+.toast:empty { display: none; }
+.toast.is-error { background: #93000A; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+[aria-disabled="true"] { opacity: .5; cursor: progress; }

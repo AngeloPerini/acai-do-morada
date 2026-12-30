@@ -1,31 +1,36 @@
 <!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Açaí do Morada — Açaí Cremoso &amp; Combinações Irresistíveis</title>
   <meta name="description" content="Açaí artesanal, acompanhamentos e combinações do seu jeito. Monte seu pedido e fale com o Açaí do Morada pelo WhatsApp.">
   <meta name="theme-color" content="#350051">
   <meta name="application-name" content="Açaí do Morada">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Açaí do Morada">
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
-  <link rel="icon" type="image/png" sizes="1254x1254" href="./images/logo-acai-do-morada.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
   <link rel="preload" href="./fonts/alata.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Top Navigation -->
-    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary border-b border-light-primary-container">
+    <header class="safe-top sticky top-0 z-30 glass-header bg-light-primary text-light-on-primary">
       <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
-        <a href="#topo" aria-label="Açaí do Morada — início" class="inline-flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-tropical-yellow rounded-full">
-          <img src="./images/logo-acai-do-morada.png" alt="Açaí do Morada" width="1254" height="1254" class="brand-logo-header block object-contain" fetchpriority="high">
+        <a href="#topo" aria-label="Açaí do Morada — início" class="inline-flex items-center gap-gutter-sm min-w-0 pr-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-tropical-yellow rounded-full">
+          <img src="./images/logo-acai-do-morada-256.webp" alt="" width="256" height="256" class="brand-logo w-11 h-11 rounded-full bg-light-surface-container-lowest p-0.5 object-contain shrink-0 shadow-sm">
+          <span class="font-headline text-title-lg sm:text-headline-md text-light-on-primary tracking-tight whitespace-nowrap">Açaí do Morada</span>
         </a>
 
-        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xl">
+        <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-gutter-xl">
           <a href="#cardapio" class="font-label text-label-lg text-lilac-soft hover:text-tropical-yellow transition-colors duration-state-change">Cardápio</a>
           <a href="#acompanhamentos" class="font-label text-label-lg text-lilac-soft hover:text-tropical-yellow transition-colors duration-state-change">Acompanhamentos</a>
           <a href="#monte-seu-acai" class="font-label text-label-lg text-lilac-soft hover:text-tropical-yellow transition-colors duration-state-change">Monte seu açaí</a>
@@ -33,21 +38,21 @@
         </nav>
 
         <div class="flex items-center gap-gutter-sm">
-          <a href="#monte-seu-acai" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
+          <a href="#monte-seu-acai" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full btn-gradient-yellow bg-tropical-yellow text-on-tropical-yellow font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">
             <span data-design-text-token="label-lg">Monte seu açaí</span>
           </a>
-          <button id="cart-toggle" type="button" aria-label="Abrir carrinho" aria-controls="cart-drawer" aria-expanded="false" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container border border-lilac-soft/25 text-light-on-primary hover:bg-light-secondary">
+          <button id="cart-toggle" type="button" aria-label="Abrir carrinho" aria-controls="cart-drawer" aria-expanded="false" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full glass-surface-purple bg-light-primary-container text-light-on-primary hover:bg-light-secondary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
             <span id="cart-count" hidden class="absolute -top-1 -right-1 min-w-[20px] h-5 px-gutter-xs rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-sm inline-flex items-center justify-center tabular-nums">0</span>
           </button>
-          <button id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary">
+          <button id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
           </button>
         </div>
       </div>
 
       <!-- Mobile Drawer Menu -->
-      <div id="mobile-menu" hidden class="md:hidden bg-light-primary-container px-gutter-lg py-gutter-md border-t border-light-on-primary/10">
+      <div id="mobile-menu" hidden class="lg:hidden bg-light-primary-container px-gutter-lg py-gutter-md border-t border-light-on-primary/10">
         <nav aria-label="Menu mobile" class="flex flex-col gap-gutter-md">
           <a href="#cardapio" class="font-label text-label-lg text-light-on-primary py-gutter-xs">Cardápio</a>
           <a href="#acompanhamentos" class="font-label text-label-lg text-light-on-primary py-gutter-xs">Acompanhamentos</a>
@@ -60,15 +65,15 @@
     <main id="topo" class="flex-1">
 
       <!-- 1. Hero Section -->
-      <section class="relative overflow-hidden bg-light-primary text-light-on-primary">
-        <!-- Discrete purple geometric accents -->
-        <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-light-primary-container opacity-60"></div>
-        <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-light-secondary opacity-25"></div>
+      <section data-parallax-section class="relative overflow-hidden hero-vibrant-bg bg-light-primary text-light-on-primary">
+        <!-- Ambient purple/magenta glow orbs with subtle parallax -->
+        <div aria-hidden="true" data-parallax-layer data-parallax-speed="-0.12" class="parallax-layer pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-light-secondary opacity-30 blur-3xl"></div>
+        <div aria-hidden="true" data-parallax-layer data-parallax-speed="0.10" class="parallax-layer pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-light-primary-container opacity-65 blur-2xl"></div>
 
-        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-7 flex flex-col gap-gutter-lg items-start">
-            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-lilac-soft border border-lilac-soft/20">
-              <span class="material-symbols-outlined text-label-lg text-tropical-yellow" aria-hidden="true">auto_awesome</span>
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pt-section pb-20 lg:pt-20 lg:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 relative z-10 flex flex-col gap-gutter-lg items-start">
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full glass-surface-purple text-lilac-soft">
+              <span class="w-2 h-2 rounded-full bg-lime-400 shadow-[0_0_8px_#a3e635]" aria-hidden="true"></span>
               <span class="font-label text-label-md" data-design-text-token="label-md">Açaí artesanal batido na hora</span>
             </div>
 
@@ -81,14 +86,14 @@
             </p>
 
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-              <!-- COMPONENT: button-whatsapp -->
-              <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20A%C3%A7a%C3%AD%20do%20Morada%20e%20quero%20pedir%20meu%20a%C3%A7a%C3%AD!" target="_blank" rel="noopener noreferrer" data-whatsapp="hero" data-component-id="button-whatsapp" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-                <span data-design-text-token="label-lg">Peça agora pelo WhatsApp</span>
+              <!-- COMPONENT: button-whatsapp (Primary Glowing CTA) -->
+              <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20A%C3%A7a%C3%AD%20do%20Morada%20e%20quero%20pedir%20meu%20a%C3%A7a%C3%AD!" data-whatsapp="hero" target="_blank" rel="noopener noreferrer" data-component-id="button-whatsapp" data-component-type="button" data-component-variant="primary" class="btn-pedir-agora-glow inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-lg">Pedir agora</span>
               </a>
 
               <!-- COMPONENT: button-with-icon -->
-              <a href="#monte-seu-acai" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+              <a href="#monte-seu-acai" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="btn-gradient-yellow inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-lg">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
                 <span data-design-text-token="label-lg">Monte seu açaí</span>
               </a>
@@ -100,7 +105,7 @@
                 <span class="font-label text-label-md" data-design-text-token="label-md">100% polpa selecionada</span>
               </div>
               <div class="flex items-center gap-gutter-xs">
-                <span class="material-symbols-outlined text-title-md text-tropical-yellow" aria-hidden="true">delivery_dining</span>
+                <span class="material-symbols-outlined text-title-md text-lime-400" aria-hidden="true">delivery_dining</span>
                 <span class="font-label text-label-md" data-design-text-token="label-md">Entrega geladinha</span>
               </div>
               <div class="flex items-center gap-gutter-xs">
@@ -110,22 +115,138 @@
             </div>
           </div>
 
-          <div class="lg:col-span-5 flex justify-center">
+          <div class="lg:col-span-5 relative flex justify-center">
             <div class="relative w-full max-w-md">
-              <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-lilac-soft/20 bg-light-primary-container">
-                <img src="images/image_1.png" alt="Copo transparente cheio de açaí cremoso em camadas com banana, morango, leite em pó e leite condensado" class="w-full aspect-[3/4] object-cover">
+              <!-- Tropical green leaf (back-right depth) -->
+              <div aria-hidden="true" data-parallax-layer data-parallax-speed="-0.16" class="parallax-layer pointer-events-none hidden sm:block absolute -top-10 -right-10 z-0 w-24 h-24 opacity-90">
+                <svg viewBox="0 0 120 120" class="w-full h-full parallax-float-slow drop-shadow-lg" fill="none">
+                  <path d="M105 15C65 18 28 48 20 96C68 88 98 52 105 15Z" fill="#15803D"></path>
+                  <path d="M105 15C75 35 45 65 20 96" stroke="#86EFAC" stroke-width="2.5" stroke-linecap="round"></path>
+                  <path d="M58 55L40 44M73 42L58 32M45 70L28 62" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round" opacity="0.7"></path>
+                </svg>
               </div>
-              <div class="absolute -bottom-4 left-4 right-4 sm:left-auto sm:right-4 bg-light-surface-container-lowest text-light-on-surface rounded-lg px-gutter-md py-gutter-sm shadow-xl flex items-center gap-gutter-sm">
-                <span class="w-9 h-9 rounded-full bg-tropical-yellow text-on-tropical-yellow inline-flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
-                </span>
-                <div class="flex flex-col">
-                  <span class="font-title text-label-lg text-light-primary" data-design-text-token="label-lg">Copo em Camadas</span>
-                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Banana, morango, leite em pó e leite condensado</span>
+
+              <!-- Tropical green leaf (lower-left depth) -->
+              <div aria-hidden="true" data-parallax-layer data-parallax-speed="0.14" class="parallax-layer pointer-events-none hidden sm:block absolute -bottom-10 -left-10 z-0 w-24 h-24 opacity-85">
+                <svg viewBox="0 0 120 120" class="w-full h-full parallax-float-med drop-shadow-lg" fill="none">
+                  <path d="M18 102C22 60 52 28 100 22C94 68 62 96 18 102Z" fill="#16A34A"></path>
+                  <path d="M18 102C42 74 70 46 100 22" stroke="#BBF7D0" stroke-width="2.5" stroke-linecap="round"></path>
+                </svg>
+              </div>
+
+              <!-- Main Hero Product (slow, smooth parallax) -->
+              <div data-parallax-layer data-parallax-speed="0.06" class="parallax-layer relative z-10">
+                <div class="rounded-xl overflow-hidden hero-cup-glow border-2 border-white/25 bg-light-primary-container">
+                  <img src="images/hero-acai-do-morada.webp" width="1000" height="750" fetchpriority="high" alt="Copo de açaí Açaí do Morada com granola, M&amp;M&#39;s, leite em pó e chocobol" class="w-full aspect-[4/3] object-cover">
                 </div>
+                <div class="absolute -bottom-4 left-4 right-4 sm:left-auto sm:right-4 glass-surface-light text-light-on-surface rounded-lg px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+                  <span class="w-9 h-9 rounded-full btn-gradient-yellow text-on-tropical-yellow inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_fire_department</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span class="font-title text-label-lg text-light-primary" data-design-text-token="label-lg">Açaí do Morada</span>
+                    <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Granola, M&amp;M&#39;s, leite em pó e chocobol</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Strawberry 1 (top-left foreground) -->
+              <div aria-hidden="true" data-parallax-layer data-parallax-speed="-0.22" class="parallax-layer pointer-events-none hidden sm:block absolute -top-7 -left-7 z-20 w-14 h-16">
+                <svg viewBox="0 0 64 72" class="w-full h-full parallax-float-med drop-shadow-xl" fill="none">
+                  <defs>
+                    <radialGradient id="strawGrad1" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#FB7185"></stop>
+                      <stop offset="45%" stop-color="#E11D48"></stop>
+                      <stop offset="100%" stop-color="#881337"></stop>
+                    </radialGradient>
+                  </defs>
+                  <path d="M32 16C18 16 10 28 14 44C17 57 26 66 32 66C38 66 47 57 50 44C54 28 46 16 32 16Z" fill="url(#strawGrad1)"></path>
+                  <path d="M32 16C26 9 19 9 15 14C22 15 26 17 32 19C38 17 42 15 49 14C45 9 38 9 32 16Z" fill="#16A34A"></path>
+                  <path d="M32 6L30 16H34L32 6Z" fill="#15803D"></path>
+                  <ellipse cx="24" cy="30" rx="1.4" ry="2.2" fill="#FDE047" opacity="0.85"></ellipse>
+                  <ellipse cx="34" cy="28" rx="1.4" ry="2.2" fill="#FDE047" opacity="0.85"></ellipse>
+                  <ellipse cx="40" cy="38" rx="1.4" ry="2.2" fill="#FDE047" opacity="0.85"></ellipse>
+                  <ellipse cx="28" cy="43" rx="1.4" ry="2.2" fill="#FDE047" opacity="0.85"></ellipse>
+                  <ellipse cx="33" cy="54" rx="1.4" ry="2.2" fill="#FDE047" opacity="0.85"></ellipse>
+                  <ellipse cx="21" cy="39" rx="1.4" ry="2.2" fill="#FDE047" opacity="0.85"></ellipse>
+                </svg>
+              </div>
+
+              <!-- Floating Strawberry 2 (mid-right foreground) -->
+              <div aria-hidden="true" data-parallax-layer data-parallax-speed="0.20" class="parallax-layer pointer-events-none hidden sm:block absolute top-1/2 -right-8 z-20 w-12 h-14">
+                <svg viewBox="0 0 64 72" class="w-full h-full parallax-float-slow drop-shadow-xl" fill="none">
+                  <path d="M32 16C18 16 10 28 14 44C17 57 26 66 32 66C38 66 47 57 50 44C54 28 46 16 32 16Z" fill="url(#strawGrad1)"></path>
+                  <path d="M32 16C26 9 19 9 15 14C22 15 26 17 32 19C38 17 42 15 49 14C45 9 38 9 32 16Z" fill="#22C55E"></path>
+                  <ellipse cx="25" cy="32" rx="1.3" ry="2" fill="#FEF08A"></ellipse>
+                  <ellipse cx="36" cy="34" rx="1.3" ry="2" fill="#FEF08A"></ellipse>
+                  <ellipse cx="30" cy="47" rx="1.3" ry="2" fill="#FEF08A"></ellipse>
+                </svg>
+              </div>
+
+              <!-- Natural Condensed Milk Swirl (upper-right) -->
+              <div aria-hidden="true" data-parallax-layer data-parallax-speed="-0.18" class="parallax-layer pointer-events-none hidden sm:block absolute -top-5 right-10 z-20 w-24 h-12">
+                <svg viewBox="0 0 120 56" class="w-full h-full parallax-float-slow drop-shadow-md" fill="none">
+                  <path d="M8 38C22 12 42 46 58 22C72 4 92 38 112 16" stroke="#FEFCE8" stroke-width="6" stroke-linecap="round"></path>
+                  <path d="M8 38C22 12 42 46 58 22C72 4 92 38 112 16" stroke="#FEF9C3" stroke-width="2.5" stroke-linecap="round" opacity="0.8"></path>
+                  <circle cx="113" cy="15" r="3.5" fill="#FEFCE8"></circle>
+                </svg>
+              </div>
+
+              <!-- Granola Crunch Cluster (left edge) -->
+              <div aria-hidden="true" data-parallax-layer data-parallax-speed="0.24" class="parallax-layer pointer-events-none hidden sm:block absolute top-1/3 -left-8 z-20 w-14 h-14">
+                <svg viewBox="0 0 64 64" class="w-full h-full parallax-float-med drop-shadow-md" fill="none">
+                  <rect x="14" y="14" width="14" height="10" rx="5" transform="rotate(-18 14 14)" fill="#D97706"></rect>
+                  <rect x="32" y="20" width="16" height="11" rx="5" transform="rotate(24 32 20)" fill="#B45309"></rect>
+                  <rect x="18" y="36" width="15" height="10" rx="5" transform="rotate(12 18 36)" fill="#F59E0B"></rect>
+                  <circle cx="42" cy="44" r="4" fill="#92400E"></circle>
+                </svg>
+              </div>
+
+              <!-- Creamy Açaí Droplets (deep purple glossy drops) -->
+              <div aria-hidden="true" data-parallax-layer data-parallax-speed="-0.25" class="parallax-layer pointer-events-none hidden sm:block absolute -bottom-14 right-12 z-20 w-12 h-14">
+                <svg viewBox="0 0 48 56" class="w-full h-full parallax-float-slow drop-shadow-lg" fill="none">
+                  <path d="M24 4C24 4 38 22 38 33C38 41.3 31.7 48 24 48C16.3 48 10 41.3 10 33C10 22 24 4 24 4Z" fill="#831ADA"></path>
+                  <path d="M18 30C18 25 21 20 22 18C20 24 20 31 23 36" stroke="#F5D9FF" stroke-width="2.2" stroke-linecap="round" opacity="0.75"></path>
+                </svg>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Liquid Wave Divider: Hero (#350051) -> Produtos (#FBF8FD) -->
+        <div aria-hidden="true" class="wave-divider relative w-full -mt-6 pointer-events-none">
+          <svg viewBox="0 0 1440 110" preserveAspectRatio="none" class="w-full h-14 sm:h-20 lg:h-24 block">
+            <path d="M0,44 C220,104 420,8 720,52 C1020,96 1240,18 1440,56 L1440,110 L0,110 Z" fill="#4E1A6B" opacity="0.7"></path>
+            <path class="wave-layer-animated" d="M0,62 C260,12 520,102 820,48 C1100,-2 1280,82 1440,42 L1440,110 L0,110 Z" fill="#831ADA" opacity="0.45"></path>
+            <path d="M0,74 C280,108 540,26 840,68 C1120,106 1300,34 1440,66 L1440,110 L0,110 Z" fill="#FBF8FD"></path>
+          </svg>
+        </div>
+      </section>
+
+      <p id="catalog-loading" role="status" hidden class="sr-only">Carregando o cardápio…</p>
+      <section id="catalog-error" role="alert" hidden class="bg-light-surface py-section">
+        <div class="max-w-3xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col items-center gap-gutter-md text-center">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Não foi possível carregar o cardápio</h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant">Tente de novo em instantes ou faça seu pedido direto pelo WhatsApp.</p>
+          <div class="flex flex-wrap justify-center gap-gutter-md">
+            <button id="catalog-retry" type="button" class="btn-gradient-purple bg-light-primary text-light-on-primary px-gutter-xl py-gutter-sm rounded-full font-label text-label-lg">Tentar de novo</button>
+            <a href="https://wa.me/5579998523375" target="_blank" rel="noopener noreferrer" data-whatsapp="floating" class="inline-flex items-center px-gutter-xl py-gutter-sm rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg">Pedir pelo WhatsApp</a>
+          </div>
+        </div>
+      </section>
+      <div id="catalog-stale" role="status" hidden class="bg-light-surface">
+        <p class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-lg flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
+          <span>Mostrando o último cardápio salvo. Os preços serão confirmados no WhatsApp.</span>
+        </p>
+      </div>
+
+      <section id="store-paused" hidden class="bg-light-surface pt-section">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
+          <p class="flex items-center gap-gutter-sm rounded-xl p-gutter-lg bg-light-secondary-container text-light-on-secondary-container font-body text-body-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+            <span>Os pedidos pelo site estão pausados no momento. Fale com a gente pelo WhatsApp.</span>
+          </p>
         </div>
       </section>
 
@@ -148,7 +269,7 @@
             </a>
           </div>
 
-          <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch reveal-on-scroll">
+          <div id="products-grid" class="fluid-grid fluid-grid-products reveal-on-scroll">
           </div>
         </div>
       </section>
@@ -168,14 +289,23 @@
             </p>
           </div>
 
-          <div id="ingredients-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-gutter-md reveal-on-scroll">
+          <div id="ingredients-grid" class="fluid-grid fluid-grid-ingredients reveal-on-scroll">
+          </div>
+
+          <div class="flex justify-center">
+            <button id="ingredients-more" type="button" hidden aria-expanded="false" aria-controls="ingredients-grid" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg shadow-sm hover:bg-light-secondary-container transition-colors duration-state-change">
+              <span id="ingredients-more-label">Ver mais</span>
+              <span id="ingredients-more-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            </button>
           </div>
         </div>
       </section>
 
       <!-- 4. Monte seu próprio açaí (Interactive Customizer) -->
-      <section id="monte-seu-acai" class="py-section lg:py-20 bg-light-surface">
-        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+      <section id="monte-seu-acai" class="relative overflow-clip py-section lg:py-20 bg-light-surface">
+        <div aria-hidden="true" class="pointer-events-none absolute -top-16 right-0 w-96 h-96 rounded-full bg-light-secondary-container/70 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute bottom-10 -left-20 w-80 h-80 rounded-full bg-lilac-soft/50 blur-3xl"></div>
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-gutter-sm max-w-2xl reveal-on-scroll">
             <span class="font-label text-label-md text-light-secondary uppercase tracking-wider" data-design-text-token="label-md">Personalizador de Pedidos</span>
             <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-primary text-balance" data-design-text-token="display-md">
@@ -188,21 +318,21 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start reveal-on-scroll">
             <!-- Left Controls -->
-            <div class="lg:col-span-7 flex flex-col gap-gutter-xl bg-light-surface-container-lowest rounded-xl p-gutter-lg md:p-gutter-xl shadow-sm border border-light-outline-variant/40">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-xl glass-card-light bg-light-surface-container-lowest rounded-xl p-gutter-lg md:p-gutter-xl">
 
               <!-- Step 1: Tamanho do copo -->
-              <div class="flex flex-col gap-gutter-md">
+              <div data-step-block class="flex flex-col gap-gutter-md">
                 <div class="flex items-center justify-between gap-gutter-sm">
-                  <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">1. Escolha o tamanho do copo</h3>
+                  <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg"><span data-step>1.</span> Escolha o tamanho do copo</h3>
                   <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Obrigatório</span>
                 </div>
-                <div id="size-options" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" role="group" aria-label="Tamanho do copo">
+                <div id="size-options" class="size-grid" role="group" aria-label="Tamanho do copo">
                 </div>
               </div>
 
               <!-- Step 2: Quantidade de açaí -->
-              <div class="flex flex-col gap-gutter-md">
-                <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">2. Quantidade de copos</h3>
+              <div data-step-block class="flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg"><span data-step>2.</span> Quantidade de copos</h3>
                 <div class="inline-flex items-center gap-gutter-md bg-light-surface-container-low rounded-full p-gutter-xs self-start border border-light-outline-variant/40">
                   <button id="qty-decrease" type="button" aria-label="Diminuir quantidade" class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-primary inline-flex items-center justify-center hover:bg-lilac-soft transition-colors duration-state-change">
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
@@ -215,18 +345,18 @@
               </div>
 
               <!-- Step 3: Acompanhamentos -->
-              <div class="flex flex-col gap-gutter-md">
+              <div id="toppings-step" data-step-block class="flex flex-col gap-gutter-md">
                 <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                  <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">3. Selecione os acompanhamentos</h3>
-                  <span id="toppings-policy" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Até 3 inclusos • extras + R$ 2,50</span>
+                  <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg"><span data-step>3.</span> Selecione os acompanhamentos</h3>
+                  <span id="toppings-policy" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm"></span>
                 </div>
                 <div id="toppings-options" class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Acompanhamentos">
                 </div>
               </div>
 
               <!-- Step 4: Complementos extras -->
-              <div class="flex flex-col gap-gutter-md">
-                <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">4. Adicionar complementos especiais</h3>
+              <div id="addons-step" data-step-block class="flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg"><span data-step>4.</span> Adicionar complementos especiais</h3>
                 <div id="addons-options" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" role="group" aria-label="Complementos">
                 </div>
               </div>
@@ -234,10 +364,10 @@
             </div>
 
             <!-- Right Order Summary -->
-            <aside aria-label="Resumo do pedido" class="lg:col-span-5 bg-light-primary text-light-on-primary rounded-xl p-gutter-lg md:p-gutter-xl shadow-xl flex flex-col gap-gutter-lg lg:sticky lg:top-28">
+            <aside aria-label="Resumo do pedido" class="lg:col-span-5 glass-summary-purple bg-light-primary text-light-on-primary rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg lg:sticky lg:top-28">
               <div class="flex items-center justify-between gap-gutter-sm border-b border-lilac-soft/20 pb-gutter-md">
                 <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Resumo do pedido</h3>
-                <span class="px-gutter-md py-gutter-xs rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full btn-gradient-yellow bg-tropical-yellow text-on-tropical-yellow font-label text-label-sm">
                   Feito na hora
                 </span>
               </div>
@@ -245,33 +375,29 @@
               <div class="flex flex-col gap-gutter-md">
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <span class="font-body text-body-md text-lilac-soft">Tamanho do copo</span>
-                  <span id="summary-size" class="font-title text-title-md text-light-on-primary">500 ml</span>
+                  <span id="summary-size" class="font-title text-title-md text-light-on-primary"></span>
                 </div>
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <span class="font-body text-body-md text-lilac-soft">Quantidade</span>
                   <span id="summary-qty" class="font-title text-title-md text-light-on-primary tabular-nums">1 copo</span>
                 </div>
-                <div class="flex flex-col gap-gutter-xs">
+                <div id="summary-toppings-row" class="flex flex-col gap-gutter-xs">
                   <span class="font-body text-body-md text-lilac-soft">Acompanhamentos</span>
-                  <p id="summary-toppings" class="font-label text-label-md text-light-on-primary text-pretty">
-                    Banana em rodelas, Morangos frescos, Leite em pó
-                  </p>
+                  <p id="summary-toppings" class="flex flex-wrap gap-gutter-xs font-label text-label-md text-light-on-primary text-pretty"></p>
                 </div>
-                <div class="flex flex-col gap-gutter-xs">
+                <div id="summary-addons-row" class="flex flex-col gap-gutter-xs">
                   <span class="font-body text-body-md text-lilac-soft">Complementos extras</span>
-                  <p id="summary-addons" class="font-label text-label-md text-light-on-primary text-pretty">
-                    Nenhum complemento extra
-                  </p>
+                  <p id="summary-addons" class="flex flex-wrap gap-gutter-xs font-label text-label-md text-light-on-primary text-pretty"></p>
                 </div>
               </div>
 
               <div class="border-t border-lilac-soft/20 pt-gutter-md flex items-baseline justify-between gap-gutter-sm">
                 <span class="font-body text-body-lg text-lilac-soft">Total estimado</span>
-                <span id="summary-total" aria-live="polite" class="font-headline text-headline-lg text-tropical-yellow tabular-nums" data-design-text-token="headline-lg">R$ 21,90</span>
+                <span id="summary-total" aria-live="polite" class="font-headline text-headline-lg text-tropical-yellow tabular-nums" data-design-text-token="headline-lg"></span>
               </div>
 
-              <button id="add-custom-order" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-lg shadow-md hover:opacity-95 transition-opacity duration-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+              <button id="add-custom-order" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full btn-gradient-yellow bg-tropical-yellow text-on-tropical-yellow font-label text-label-lg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
                 <span>Adicionar ao carrinho</span>
               </button>
               <a id="whatsapp-checkout-btn" href="https://wa.me/5579998523375" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-lg hover:opacity-95 transition-opacity duration-state-change">
@@ -283,9 +409,20 @@
         </div>
       </section>
 
+      <!-- Liquid Wave Divider: Produtos/Monte seu Açaí (#FBF8FD) -> Diferenciais (#F5F2F7) -->
+      <div aria-hidden="true" class="wave-divider bg-light-surface pointer-events-none">
+        <svg viewBox="0 0 1440 88" preserveAspectRatio="none" class="w-full h-12 sm:h-16 lg:h-20 block">
+          <path d="M0,36 C280,82 560,6 880,44 C1140,74 1320,24 1440,38 L1440,88 L0,88 Z" fill="#F0DBFF" opacity="0.65"></path>
+          <path class="wave-layer-animated" d="M0,48 C300,14 600,78 940,34 C1180,6 1340,56 1440,44 L1440,88 L0,88 Z" fill="#831ADA" opacity="0.16"></path>
+          <path d="M0,56 C320,86 640,20 960,54 C1200,78 1350,36 1440,52 L1440,88 L0,88 Z" fill="#F5F2F7"></path>
+        </svg>
+      </div>
+
       <!-- 5. Diferenciais -->
-      <section id="diferenciais" class="py-section lg:py-20 bg-light-surface-container-low">
-        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
+      <section id="diferenciais" class="relative overflow-hidden py-section lg:py-20 bg-light-surface-container-low">
+        <div aria-hidden="true" class="pointer-events-none absolute top-12 left-1/4 w-80 h-80 rounded-full bg-light-secondary-container/80 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute bottom-6 right-1/4 w-72 h-72 rounded-full bg-lilac-soft/65 blur-3xl"></div>
+        <div class="relative max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-gutter-sm max-w-2xl mx-auto text-center items-center reveal-on-scroll">
             <span class="font-label text-label-md text-light-secondary uppercase tracking-wider" data-design-text-token="label-md">Por que escolher o Açaí do Morada</span>
             <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-primary text-balance" data-design-text-token="display-md">
@@ -294,8 +431,8 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch reveal-on-scroll">
-            <article class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/30 flex flex-col gap-gutter-md">
-              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+            <article class="h-full glass-card-light bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center shadow-sm">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">icecream</span>
               </span>
               <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Açaí cremoso e de qualidade</h3>
@@ -304,8 +441,8 @@
               </p>
             </article>
 
-            <article class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/30 flex flex-col gap-gutter-md">
-              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+            <article class="h-full glass-card-light bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center shadow-sm">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">eco</span>
               </span>
               <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Ingredientes selecionados</h3>
@@ -314,8 +451,8 @@
               </p>
             </article>
 
-            <article class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/30 flex flex-col gap-gutter-md">
-              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+            <article class="h-full glass-card-light bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center shadow-sm">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">layers</span>
               </span>
               <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Combinações personalizadas</h3>
@@ -324,8 +461,8 @@
               </p>
             </article>
 
-            <article class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/30 flex flex-col gap-gutter-md">
-              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center">
+            <article class="h-full glass-card-light bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-primary inline-flex items-center justify-center shadow-sm">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
               </span>
               <h3 class="font-headline text-title-lg text-light-primary" data-design-text-token="title-lg">Preparado especialmente para você</h3>
@@ -337,12 +474,21 @@
         </div>
       </section>
 
+      <!-- Liquid Wave Divider: Diferenciais (#F5F2F7) -> Delivery & Contato (#FBF8FD) -->
+      <div aria-hidden="true" class="wave-divider bg-light-surface-container-low pointer-events-none">
+        <svg viewBox="0 0 1440 88" preserveAspectRatio="none" class="w-full h-12 sm:h-16 lg:h-20 block">
+          <path d="M0,48 C260,8 520,84 820,42 C1100,2 1280,68 1440,34 L1440,88 L0,88 Z" fill="#4E1A6B" opacity="0.14"></path>
+          <path class="wave-layer-animated" d="M0,38 C320,76 640,12 960,52 C1180,78 1340,22 1440,48 L1440,88 L0,88 Z" fill="#831ADA" opacity="0.12"></path>
+          <path d="M0,58 C280,22 580,82 900,44 C1160,14 1320,66 1440,50 L1440,88 L0,88 Z" fill="#FBF8FD"></path>
+        </svg>
+      </div>
+
       <!-- 6. Seção de Delivery -->
-      <section id="delivery" class="py-section lg:py-20 bg-light-surface">
+      <section id="delivery" data-parallax-section class="py-section lg:py-20 bg-light-surface">
         <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl">
-          <div class="bg-light-primary-container text-light-on-primary rounded-xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 items-center reveal-on-scroll">
+          <div class="glass-delivery-panel bg-light-primary-container text-light-on-primary rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center reveal-on-scroll">
             <div class="lg:col-span-7 p-gutter-xl md:p-12 flex flex-col gap-gutter-lg items-start">
-              <span class="px-gutter-md py-gutter-xs rounded-full bg-tropical-yellow text-on-tropical-yellow font-label text-label-md">
+              <span class="px-gutter-md py-gutter-xs rounded-full btn-gradient-yellow bg-tropical-yellow text-on-tropical-yellow font-label text-label-md">
                 Delivery Açaí do Morada
               </span>
               <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">
@@ -351,13 +497,17 @@
               <p class="font-body text-body-lg text-lilac-soft max-w-xl text-pretty" data-design-text-token="body-lg">
                 Escolha sua combinação, faça seu pedido e receba onde estiver.
               </p>
-              <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20para%20entrega%20no%20A%C3%A7a%C3%AD%20do%20Morada." target="_blank" rel="noopener noreferrer" data-whatsapp="delivery" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-lg hover:opacity-95 transition-opacity duration-state-change">
+              <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20para%20entrega%20no%20A%C3%A7a%C3%AD%20do%20Morada." data-whatsapp="delivery" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-lg hover:opacity-95 transition-opacity duration-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
                 <span data-design-text-token="label-lg">Pedir pelo WhatsApp</span>
               </a>
             </div>
-            <div class="lg:col-span-5 h-full">
-              <img src="images/image_17.png" alt="Dois copos de açaí em embalagem de delivery prontos para entrega" class="w-full h-full min-h-[280px] object-cover">
+            <div class="lg:col-span-5 relative h-full overflow-hidden">
+              <img data-parallax-layer data-parallax-speed="-0.06" src="images/delivery-acai-do-morada.webp" width="1200" height="900" loading="lazy" alt="Dois copos de açaí com morango, banana e granola ao lado da sacola de delivery Açaí do Morada" class="parallax-layer w-full h-full min-h-[280px] object-cover scale-105">
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto glass-surface-light text-light-on-surface rounded-lg px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-lime-500 shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-light-primary">Embalagem térmica</span>
+              </div>
             </div>
           </div>
         </div>
@@ -365,15 +515,32 @@
 
     </main>
 
+    <!-- Liquid Wave Divider: Delivery (#FBF8FD) -> Rodapé (#350051) -->
+    <div aria-hidden="true" class="wave-divider bg-light-surface pointer-events-none">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" class="w-full h-14 sm:h-20 lg:h-24 block">
+        <path d="M0,42 C240,94 520,10 840,54 C1120,92 1300,20 1440,46 L1440,100 L0,100 Z" fill="#831ADA" opacity="0.4"></path>
+        <path class="wave-layer-animated" d="M0,58 C300,12 580,90 900,42 C1160,4 1330,74 1440,38 L1440,100 L0,100 Z" fill="#4E1A6B" opacity="0.75"></path>
+        <path d="M0,66 C280,100 580,28 900,66 C1160,96 1320,38 1440,60 L1440,100 L0,100 Z" fill="#350051"></path>
+      </svg>
+    </div>
+
     <!-- 7. Rodapé -->
-    <footer class="bg-light-primary text-light-on-primary border-t border-light-primary-container">
+    <footer class="bg-light-primary text-light-on-primary">
       <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-section grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
         <div class="flex flex-col gap-gutter-md">
-          <div class="inline-flex items-center">
-            <img src="./images/logo-acai-do-morada.png" alt="Açaí do Morada" width="1254" height="1254" class="brand-logo-footer block object-contain" loading="lazy">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <img src="./images/logo-acai-do-morada-256.webp" alt="" width="256" height="256" class="brand-logo w-11 h-11 rounded-full bg-light-surface-container-lowest p-0.5 object-contain shrink-0 shadow-sm" loading="lazy">
+            <span class="font-headline text-headline-md text-light-on-primary">Açaí do Morada</span>
           </div>
           <p class="font-body text-body-md text-lilac-soft text-pretty">
             Açaí artesanal cremoso, ingredientes selecionados e combinações feitas do seu jeito.
+          </p>
+          <button id="install-app" type="button" hidden aria-expanded="false" aria-controls="install-help" class="self-start inline-flex items-center gap-gutter-sm rounded-full border border-lilac-soft/40 px-gutter-md py-gutter-sm font-label text-label-md text-lilac-soft hover:text-light-on-primary hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">install_mobile</span>
+            <span>Instalar na tela inicial</span>
+          </button>
+          <p id="install-help" hidden class="font-body text-body-md text-lilac-soft">
+            No iPhone, toque em Compartilhar <span class="material-symbols-outlined text-title-md" aria-hidden="true">ios_share</span> no Safari e escolha “Adicionar à Tela de Início”.
           </p>
         </div>
 
@@ -381,15 +548,17 @@
           <h3 class="font-headline text-title-lg text-tropical-yellow">Contato</h3>
           <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Quero%20conversar%20com%20o%20A%C3%A7a%C3%AD%20do%20Morada." target="_blank" rel="noopener noreferrer" data-whatsapp="contact" class="inline-flex self-start items-center gap-gutter-sm rounded-full border border-lilac-soft/40 px-gutter-md py-gutter-sm font-body text-body-md text-lilac-soft hover:text-light-on-primary hover:bg-light-primary-container">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
-            <span class="flex flex-col"><span>Conversar pelo WhatsApp</span><span>(79) 99852-3375</span></span>
+            <span class="flex flex-col"><span>Conversar pelo WhatsApp</span><span id="store-phone">(79) 99852-3375</span></span>
+          </a>
+          <a id="store-instagram" hidden target="_blank" rel="noopener noreferrer" class="inline-flex self-start items-center gap-gutter-sm min-h-11 font-body text-body-md text-lilac-soft hover:text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span><span>Instagram</span>
           </a>
         </div>
 
         <div class="flex flex-col gap-gutter-sm">
           <h3 class="font-headline text-title-lg text-tropical-yellow">Endereço</h3>
-          <p class="font-body text-body-md text-lilac-soft">
-            Rua B, 1523
-          </p>
+          <p id="store-address" class="font-body text-body-md text-lilac-soft">Rua B, 1523</p>
+          <p id="store-hours" hidden class="font-body text-body-md text-lilac-soft"></p>
         </div>
 
         <div class="flex flex-col gap-gutter-sm">
@@ -397,6 +566,7 @@
           <p class="font-body text-body-md text-lilac-soft text-pretty">
             Entregas em embalagem térmica. Consulte a disponibilidade e o prazo diretamente pelo WhatsApp.
           </p>
+          <p id="store-delivery" hidden class="font-body text-body-md text-lilac-soft"></p>
         </div>
       </div>
 
@@ -409,7 +579,7 @@
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20A%C3%A7a%C3%AD%20do%20Morada!" target="_blank" rel="noopener noreferrer" data-whatsapp="floating" aria-label="Pedir pelo WhatsApp" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-2xl hover:scale-105 transition-transform duration-state-change">
+    <a href="https://wa.me/5579998523375?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20no%20A%C3%A7a%C3%AD%20do%20Morada!" target="_blank" rel="noopener noreferrer" data-whatsapp="floating" aria-label="Pedir pelo WhatsApp" class="safe-float fixed right-6 z-40 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg shadow-2xl hover:scale-105 transition-transform duration-state-change">
       <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
       <span class="hidden sm:inline" data-design-text-token="label-lg">Pedir no WhatsApp</span>
     </a>
@@ -418,7 +588,7 @@
 
   <div id="cart-overlay" hidden class="fixed inset-0 z-50">
     <div id="cart-backdrop" class="absolute inset-0 bg-light-on-surface/50"></div>
-    <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" class="absolute top-0 right-0 bottom-0 w-[430px] max-w-full bg-light-surface-container-lowest shadow-2xl flex flex-col">
+    <aside id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" class="absolute top-0 right-0 bottom-0 w-[430px] max-w-full safe-top bg-light-surface-container-lowest shadow-2xl flex flex-col">
       <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/40 flex items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-sm">
           <span class="w-9 h-9 rounded-full bg-light-secondary-container text-light-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span></span>
@@ -435,15 +605,17 @@
         </div>
         <button id="cart-explore" type="button" class="px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-md">Explorar cardápio</button>
       </div>
-      <div id="cart-footer" hidden class="p-gutter-md sm:p-gutter-lg border-t border-light-outline-variant/40 bg-light-surface-container-lowest flex flex-col gap-gutter-md">
+      <div id="cart-footer" hidden class="safe-bottom p-gutter-md sm:p-gutter-lg border-t border-light-outline-variant/40 bg-light-surface-container-lowest flex flex-col gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
           <div class="flex items-center justify-between text-light-on-surface-variant font-body text-body-md"><span>Subtotal</span><span id="cart-subtotal" class="tabular-nums"></span></div>
           <div class="flex items-baseline justify-between"><span class="font-headline text-title-lg text-light-primary">Valor total</span><span id="cart-total" aria-live="polite" class="font-headline text-headline-md text-light-primary tabular-nums"></span></div>
         </div>
+        <p id="cart-notice" hidden class="rounded-lg bg-light-secondary-container text-light-primary p-gutter-sm font-label text-label-md">O cardápio mudou enquanto você escolhia. Confira os itens e o total e toque em finalizar de novo.</p>
+        <p id="cart-blocked" hidden class="font-label text-label-md text-light-error">Substitua ou remova os copos indisponíveis para finalizar. Eles não entram no total.</p>
         <div class="flex flex-col gap-gutter-xs">
           <a id="cart-checkout" href="https://wa.me/5579998523375" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-md"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span><span>Finalizar pedido</span></a>
           <button id="cart-continue" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md">Continuar comprando</button>
-          <button id="cart-clear" type="button" class="self-center px-gutter-md py-gutter-xs rounded-full text-light-error font-label text-label-md hover:bg-light-error-container">Limpar carrinho</button>
+          <button id="cart-clear" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full text-light-error font-label text-label-sm hover:bg-light-error-container/40"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">delete_sweep</span><span>Limpar carrinho</span></button>
         </div>
       </div>
     </aside>
@@ -460,9 +632,11 @@
         <button id="cart-edit-close" type="button" aria-label="Fechar edição" class="w-11 h-11 rounded-full bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span></button>
       </div>
       <div class="flex flex-col gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-primary">Tamanho do copo</span><div id="cart-edit-sizes" class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Tamanho do copo"></div></div>
-        <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-primary">Acompanhamentos selecionados</span><span id="cart-edit-policy" class="font-label text-label-sm text-light-on-surface-variant"></span><div id="cart-edit-toppings" class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Acompanhamentos"></div></div>
-        <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-primary">Complementos extras</span><div id="cart-edit-addons" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs" role="group" aria-label="Complementos"></div></div>
+        <p id="cart-edit-issue" hidden class="flex items-start gap-gutter-xs rounded-lg bg-light-error-container text-light-on-error-container p-gutter-sm font-label text-label-md"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">warning</span><span id="cart-edit-issue-text"></span></p>
+        <div id="cart-edit-products-row" hidden class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-primary">Trocar por</span><div id="cart-edit-products" class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Trocar por"></div></div>
+        <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-primary">Tamanho do copo</span><div id="cart-edit-sizes" class="size-grid size-grid-compact" role="group" aria-label="Tamanho do copo"></div></div>
+        <div id="cart-edit-toppings-row" class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-primary">Acompanhamentos selecionados</span><span id="cart-edit-policy" class="font-label text-label-sm text-light-on-surface-variant"></span><div id="cart-edit-toppings" class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Acompanhamentos"></div></div>
+        <div id="cart-edit-addons-row" class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-light-primary">Complementos extras</span><div id="cart-edit-addons" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs" role="group" aria-label="Complementos"></div></div>
         <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant/40">
           <div class="flex items-center gap-gutter-sm"><span class="font-label text-label-md text-light-on-surface">Quantidade</span><div class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low rounded-full p-gutter-xs"><button id="cart-edit-decrease" type="button" aria-label="Diminuir quantidade" class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span></button><span id="cart-edit-quantity" class="px-gutter-sm font-title text-title-md text-light-primary tabular-nums">1</span><button id="cart-edit-increase" type="button" aria-label="Aumentar quantidade" class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span></button></div></div>
           <div class="flex flex-col items-end"><span class="font-label text-label-sm text-light-on-surface-variant">Novo preço</span><span id="cart-edit-total" aria-live="polite" class="font-headline text-headline-md text-light-primary tabular-nums"></span></div>
@@ -472,6 +646,14 @@
     </section>
   </div>
   <p id="cart-feedback" role="status" class="sr-only"></p>
+  <div id="toast" hidden aria-hidden="true" class="safe-toast fixed right-4 sm:right-8 z-50 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary border border-tropical-yellow/50 shadow-xl font-label text-label-md">
+    <span class="material-symbols-outlined text-title-md text-tropical-yellow" aria-hidden="true">check_circle</span>
+    <span data-toast-text></span>
+  </div>
+  <p id="offline-notice" role="status" hidden class="safe-notice fixed left-4 z-40 max-w-[70vw] inline-flex items-center gap-gutter-sm rounded-lg bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm font-label text-label-md shadow-xl">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">wifi_off</span>
+    <span>Sem conexão. Os preços podem ter mudado e o pedido precisa de internet.</span>
+  </p>
 
   <noscript><p class="p-gutter-lg text-center">Ative o JavaScript para montar seu pedido. Para pedir diretamente, <a class="underline" href="https://wa.me/5579998523375">fale pelo WhatsApp</a>.</p></noscript>
   <script type="module" src="./app.js"></script>

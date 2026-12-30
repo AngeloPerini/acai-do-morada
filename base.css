@@ -1,0 +1,18 @@
+/* Fontes e ícones usados pela loja e pelo painel. */
+@font-face { font-family: "Alata"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/alata.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/instrument-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/instrument-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/instrument-sans-600.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/instrument-sans-700.woff2") format("woff2"); }
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/source-code-pro.woff2") format("woff2"); }
+@font-face { font-family: "Material Symbols Outlined"; font-style: normal; font-weight: 400; font-display: block; src: url("./fonts/material-symbols-subset.woff2") format("woff2"); }
+
+.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+  display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box;
+  overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+  font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; text-transform: none;
+  letter-spacing: normal; word-wrap: normal; font-feature-settings: "liga"; -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased; flex-shrink: 0;
+}
+[hidden] { display: none !important; }
+button:disabled { cursor: not-allowed; opacity: .55; }

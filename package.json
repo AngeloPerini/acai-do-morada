@@ -7,10 +7,12 @@
     "build": "node scripts/build.mjs && vite build",
     "dev": "npm run build && node scripts/server.mjs",
     "start": "npm run dev",
-    "test": "node --test tests/order.test.mjs",
+    "panel:local": "node scripts/local-panel.mjs",
+    "test": "node --test tests/*.test.mjs",
     "test:browser": "playwright test"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@fontsource/alata": "^5.2.6",
     "@fontsource/instrument-sans": "^5.2.8",
     "@fontsource/source-code-pro": "^5.2.6",
@@ -20,5 +22,8 @@
     "material-symbols": "^0.35.0",
     "tailwindcss": "^3.4.17",
     "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0"
   }
 }

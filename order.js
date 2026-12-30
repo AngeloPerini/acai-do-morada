@@ -1,4 +1,7 @@
-import { addons, business, orderSettings, products, sizes, toppings } from './data.js';
+import { orderSettings } from './data.js';
+import { findAddon, findProduct, findSize, findTopping, getCatalog, knownName } from './catalog.js';
+
+export const getProduct = findProduct;
 
 export function formatBRL(value) {
   if (value === null || value === undefined) return null;
@@ -6,68 +9,91 @@ export function formatBRL(value) {
 }
 
 export function whatsappUrl(message) {
-  return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${getCatalog().business.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
 export function productMessage(product) {
-  const price = formatBRL(product.price);
-  return `Olá, quero finalizar o pedido do ${product.name}${price ? ` (${price})` : ''}.`;
+  const price = formatBRL(startingPrice(product));
+  return `Olá, quero finalizar o pedido do ${product.name}${price ? ` (a partir de ${price})` : ''}.`;
 }
 
+function defaultSizeId() { return getCatalog().sizes[0]?.id ?? null; }
+
 export function createOrder() {
-  return { sizeId: orderSettings.defaultSize, quantity: 1, toppings: [...orderSettings.defaultToppings], toppingQuantities: {}, addons: [] };
+  return { sizeId: defaultSizeId(), quantity: 1, toppings: orderSettings.defaultToppings.filter(findTopping), toppingQuantities: {}, addons: [] };
 }
 
 export function createProductOrder(product) {
-  return { sizeId: orderSettings.defaultSize, quantity: 1, toppings: [...product.toppings], toppingQuantities: {}, addons: [], productId: product.id };
+  return { sizeId: defaultSizeId(), quantity: 1, toppings: [...product.toppings], toppingQuantities: { ...product.toppingQuantities }, addons: [...(product.addons ?? [])], productId: product.id };
 }
 
 export function toppingQuantity(order, id) {
   return order.toppings.includes(id) ? (order.toppingQuantities?.[id] ?? 1) : 0;
 }
 
-export function basePrice(order) {
-  const size = sizes.find(item => item.id === order.sizeId);
-  const product = getProduct(order.productId);
-  if (!product) return size?.price;
-  const reference = sizes.find(item => item.id === orderSettings.defaultSize);
-  if (size?.price == null || reference?.price == null || product.price == null) return null;
-  return Math.round((product.price + size.price - reference.price) * 100) / 100;
+export function toppingPrice(topping) {
+  return topping.price === undefined ? orderSettings.extraToppingPrice : topping.price;
+}
+
+// Cada porção ocupa uma vaga inclusa do tamanho. As vagas cobrem as porções mais caras,
+// então o total não depende da ordem em que o cliente escolhe.
+function extraToppingsTotal(order, size) {
+  const portions = order.toppings.flatMap(id => {
+    const topping = findTopping(id);
+    return topping ? Array(toppingQuantity(order, id)).fill(toppingPrice(topping)) : [];
+  });
+  if (portions.length <= size.included) return 0;
+  if (portions.some(price => price == null)) return null;
+  return portions.sort((a, b) => b - a).slice(size.included).reduce((sum, price) => sum + price, 0);
 }
 
 export function calculateTotal(order) {
-  const product = getProduct(order.productId);
-  const selectedAddons = addons.filter(item => order.addons.includes(item.id));
-  const toppingCount = order.toppings.reduce((sum, id) => sum + toppingQuantity(order, id), 0);
-  const included = Math.max(orderSettings.includedToppings, product?.toppings.length ?? 0);
-  const extraToppings = Math.max(0, toppingCount - included);
-  const values = [basePrice(order), ...selectedAddons.map(item => item.price)];
+  const size = findSize(order.sizeId);
+  if (!size) return null;
+  const selectedAddons = order.addons.map(findAddon).filter(Boolean);
+  const values = [size.price, extraToppingsTotal(order, size), ...selectedAddons.map(item => item.price)];
   if (values.some(value => value === null || value === undefined)) return null;
-  if (extraToppings && (orderSettings.extraToppingPrice === null || orderSettings.extraToppingPrice === undefined)) return null;
-  const unit = values.reduce((sum, value) => sum + value, 0) + extraToppings * orderSettings.extraToppingPrice;
-  return Math.round(unit * 100) * order.quantity / 100;
+  return Math.round(values.reduce((sum, value) => sum + value, 0) * 100) * order.quantity / 100;
 }
 
-export function orderTitle(order) {
-  const product = getProduct(order.productId);
-  const size = sizes.find(item => item.id === order.sizeId);
-  return product ? `${product.name} (${size?.label ?? ''})` : `Açaí de ${size?.label ?? ''}`;
+// Menor preço real do copo pronto entre os tamanhos à venda.
+export function startingPrice(product) {
+  const prices = getCatalog().sizes.map(size => calculateTotal({ ...createProductOrder(product), sizeId: size.id })).filter(price => price !== null);
+  return prices.length ? Math.min(...prices) : null;
 }
 
-export function orderDetails(order) {
-  const chosenToppings = order.toppings.map(id => toppings.find(item => item.id === id)).filter(Boolean);
-  const chosenAddons = order.addons.map(id => addons.find(item => item.id === id)).filter(Boolean);
-  const size = sizes.find(item => item.id === order.sizeId);
+// O que ficou indisponível em um copo. labels guarda o último nome visto de cada item.
+export function orderIssues(order, labels = {}) {
+  const issues = [];
+  if (order.productId && !findProduct(order.productId)) issues.push({ type: 'product', id: order.productId, name: labels.product ?? 'Este produto' });
+  if (!findSize(order.sizeId)) issues.push({ type: 'size', id: order.sizeId, name: labels.size ? `O tamanho ${labels.size}` : 'O tamanho escolhido' });
+  for (const id of order.toppings) if (!findTopping(id)) issues.push({ type: 'topping', id, name: labels.toppings?.[id] ?? 'Um acompanhamento' });
+  for (const id of order.addons) if (!findAddon(id)) issues.push({ type: 'addon', id, name: labels.addons?.[id] ?? 'Um complemento' });
+  return issues;
+}
+
+export const itemIssues = item => orderIssues(item.order, item.labels);
+export const cartHasIssues = cart => cart.some(item => itemIssues(item).length > 0);
+
+export function orderTitle(order, labels = {}) {
+  const size = findSize(order.sizeId)?.label ?? labels.size ?? '';
+  const product = order.productId ? findProduct(order.productId)?.name ?? labels.product ?? 'Copo pronto' : null;
+  return product ? `${product} (${size})` : `Açaí de ${size}`;
+}
+
+export function orderDetails(order, labels = {}) {
+  const size = findSize(order.sizeId);
   return {
-    title: orderTitle(order),
+    title: orderTitle(order, labels),
     grams: size?.grams == null ? null : size.grams * order.quantity,
-    toppings: chosenToppings.map(item => ({ name: item.name, quantity: toppingQuantity(order, item.id) })),
-    addons: chosenAddons
+    toppings: order.toppings.map(id => ({ id, name: findTopping(id)?.name ?? labels.toppings?.[id] ?? 'Acompanhamento', quantity: toppingQuantity(order, id), available: Boolean(findTopping(id)) })),
+    addons: order.addons.map(id => ({ id, name: findAddon(id)?.name ?? labels.addons?.[id] ?? 'Complemento', available: Boolean(findAddon(id)) }))
   };
 }
 
 export function orderImage(order) {
-  return getProduct(order.productId) ?? products.find(item => item.id === 'tradicional');
+  const { products } = getCatalog();
+  return findProduct(order.productId) ?? products.find(item => item.id === 'tradicional') ?? products[0] ?? {};
 }
 
 export function orderMessage(order) {
@@ -88,8 +114,9 @@ export function orderMessage(order) {
   ].join('\n');
 }
 
+// Copos com item indisponível ficam fora do total até serem resolvidos.
 export function cartTotal(cart) {
-  const totals = cart.map(item => calculateTotal(item.order));
+  const totals = cart.filter(item => !itemIssues(item).length).map(item => calculateTotal(item.order));
   return totals.some(total => total === null) ? null : totals.reduce((sum, total) => sum + Math.round(total * 100), 0) / 100;
 }
 
@@ -100,7 +127,7 @@ export function cartMessage(cart) {
     '',
     ...cart.flatMap((item, index) => {
       const order = item.order;
-      const details = orderDetails(order);
+      const details = orderDetails(order, item.labels);
       const subtotal = calculateTotal(order);
       const unit = subtotal === null ? null : Math.round(subtotal * 100 / order.quantity) / 100;
       return [
@@ -109,9 +136,9 @@ export function cartMessage(cart) {
         ...(details.grams === null ? [] : [`Quantidade de açaí: ${details.grams} g`]),
         ...(unit === null ? [] : [`Preço individual: ${formatBRL(unit)}`]),
         'Acompanhamentos:',
-        ...(details.toppings.length ? details.toppings.map(item => `- ${item.name} (quantidade: ${item.quantity} por copo)`) : ['- Nenhum']),
+        ...(details.toppings.length ? details.toppings.map(topping => `- ${topping.name} (quantidade: ${topping.quantity} por copo)`) : ['- Nenhum']),
         'Complementos:',
-        ...(details.addons.length ? details.addons.map(item => `- ${item.name}`) : ['- Nenhum']),
+        ...(details.addons.length ? details.addons.map(addon => `- ${addon.name}`) : ['- Nenhum']),
         ...(subtotal === null ? [] : [`Subtotal do copo: ${formatBRL(subtotal)}`]),
         ''
       ];
@@ -125,29 +152,42 @@ export function cloneOrder(order) {
   return { ...order, toppings: [...order.toppings], toppingQuantities: { ...order.toppingQuantities }, addons: [...order.addons] };
 }
 
-function validQuantity(quantity) {
-  return Number.isInteger(quantity) && quantity >= 1 && quantity <= orderSettings.maxQuantity;
-}
+const validId = id => typeof id === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) && id.length <= 80;
+const validCount = (value, max) => Number.isInteger(value) && value >= 1 && value <= max;
 
-function validToppingQuantity(quantity) {
-  return Number.isInteger(quantity) && quantity >= 1 && quantity <= orderSettings.maxToppingQuantity;
-}
-
+// Confere só o formato. Itens fora do catálogo são mantidos para o cliente decidir.
 export function normalizeOrder(value) {
-  if (!value || !sizes.some(size => size.id === value.sizeId) || !validQuantity(value.quantity) || !Array.isArray(value.toppings) || !Array.isArray(value.addons)) return null;
-  if (value.productId && !getProduct(value.productId)) return null;
-  const selected = [...new Set(value.toppings.filter(id => toppings.some(item => item.id === id)))];
+  if (!value || !validId(value.sizeId) || !validCount(value.quantity, orderSettings.maxQuantity) || !Array.isArray(value.toppings) || !Array.isArray(value.addons)) return null;
+  if (value.productId && !validId(value.productId)) return null;
+  const selected = [...new Set(value.toppings.filter(validId))];
   const quantities = {};
   for (const id of selected) {
     const quantity = value.toppingQuantities?.[id] ?? 1;
-    if (!validToppingQuantity(quantity)) return null;
+    if (!validCount(quantity, orderSettings.maxToppingQuantity)) return null;
     quantities[id] = quantity;
   }
   return {
     sizeId: value.sizeId, quantity: value.quantity, toppings: selected, toppingQuantities: quantities,
-    addons: [...new Set(value.addons.filter(id => addons.some(item => item.id === id)))],
+    addons: [...new Set(value.addons.filter(validId))],
     ...(value.productId ? { productId: value.productId } : {})
   };
+}
+
+const cleanLabel = value => (typeof value === 'string' && value ? value.slice(0, 120) : undefined);
+
+function buildLabels(order, previous) {
+  const old = previous && typeof previous === 'object' ? previous : {};
+  const named = (ids, kind, stored) => Object.fromEntries(ids.map(id => [id, knownName(kind, id) ?? cleanLabel(stored?.[id])]).filter(([, name]) => name));
+  return {
+    size: knownName('sizes', order.sizeId) ?? cleanLabel(old.size) ?? '',
+    ...(order.productId ? { product: knownName('products', order.productId) ?? cleanLabel(old.product) ?? 'Copo pronto' } : {}),
+    toppings: named(order.toppings, 'toppings', old.toppings),
+    addons: named(order.addons, 'addons', old.addons)
+  };
+}
+
+export function refreshLabels(cart) {
+  for (const item of cart) item.labels = buildLabels(item.order, item.labels);
 }
 
 export const cartKey = 'acai-do-morada:cart:v1';
@@ -163,13 +203,15 @@ export function recoverCart(storage) {
     if (!raw) return [];
     const data = JSON.parse(raw);
     if (!Array.isArray(data)) throw new TypeError('Formato de carrinho inválido');
-    const cart = data.map(item => {
-      if (!item || typeof item.id !== 'string' || !item.id) return null;
+    const ids = new Set();
+    // Um registro corrompido é descartado sozinho, sem apagar os outros copos.
+    return data.flatMap(item => {
+      if (!item || typeof item.id !== 'string' || !item.id || ids.has(item.id)) return [];
       const order = normalizeOrder(item.order);
-      return order ? { id: item.id, order } : null;
-    }).filter(Boolean);
-    if (cart.length !== data.length || new Set(cart.map(item => item.id)).size !== cart.length) throw new TypeError('Itens de carrinho inválidos');
-    return cart;
+      if (!order) return [];
+      ids.add(item.id);
+      return [{ id: item.id, order, labels: buildLabels(order, item.labels) }];
+    });
   } catch (error) {
     storageError(error);
     return [];
@@ -189,8 +231,8 @@ export function persistCart(cart, storage) {
 
 export function addCartItem(cart, order, id) {
   const normalized = normalizeOrder(order);
-  if (!normalized) return null;
-  const item = { id: id || globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`, order: normalized };
+  if (!normalized || orderIssues(normalized).length) return null;
+  const item = { id: id || globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`, order: normalized, labels: buildLabels(normalized) };
   cart.push(item);
   return item;
 }
@@ -198,8 +240,9 @@ export function addCartItem(cart, order, id) {
 export function editCartItem(cart, id, order) {
   const item = cart.find(entry => entry.id === id);
   const normalized = normalizeOrder(order);
-  if (!item || !normalized) return false;
+  if (!item || !normalized || orderIssues(normalized).length) return false;
   item.order = normalized;
+  item.labels = buildLabels(normalized);
   return true;
 }
 
@@ -216,8 +259,4 @@ export function clearCart(cart) {
 
 export function cartQuantity(cart) {
   return cart.reduce((sum, item) => sum + item.order.quantity, 0);
-}
-
-export function getProduct(id) {
-  return products.find(item => item.id === id);
 }

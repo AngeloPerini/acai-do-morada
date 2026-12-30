@@ -1,5 +1,5 @@
 module.exports = {
-  content: ['./code.html', './app.js'],
+  content: ['./code.html', './app.js', './effects.js', './pwa.js', './remote.js'],
   darkMode: 'class',
   theme: {
     extend: {

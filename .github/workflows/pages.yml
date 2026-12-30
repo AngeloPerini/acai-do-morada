@@ -28,6 +28,9 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE_PATH: /acai-do-morada/
+          # Públicas. Vazias, a loja usa data.js e o painel fica desativado.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist/site
