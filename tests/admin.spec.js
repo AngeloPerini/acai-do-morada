@@ -7,7 +7,7 @@ test('login: recusa senha errada e conta sem cadastro, entra, mantém ao recarre
   await expect(page.locator('body')).not.toContainText(/cadastre-se|criar conta/i);
   const enter = async (email, password) => {
     await page.getByLabel('E-mail').fill(email);
-    await page.getByLabel('Senha').fill(password);
+    await page.getByLabel('Senha', { exact: true }).fill(password);
     await page.getByRole('button', { name: 'Entrar' }).click();
   };
   await enter(backend.admin.email, 'senha-errada');
@@ -231,7 +231,7 @@ test('layout com 0, 1 e muitos itens em celular, tablet e computador', async ({ 
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${label} ${width}px`).toBe(0);
     }
   };
-  const paths = ['visao-geral', 'produtos', 'tamanhos', 'adicionais', 'categorias', 'configuracoes'];
+  const paths = ['visao-geral', 'precos', 'produtos', 'tamanhos', 'adicionais', 'categorias', 'configuracoes'];
   const visit = async label => {
     for (const path of paths) {
       await page.goto('about:blank');
@@ -302,4 +302,165 @@ test('botões ficam bloqueados enquanto uma mudança é gravada', async ({ page,
   await item(page, '300').getByRole('button', { name: /^Editar/ }).click();
   await expect(page.locator('#dialog')).toBeVisible();
   expect(await backend.query("select is_active from products where slug = 'crocante'")).toEqual([{ is_active: false }]);
+});
+
+test('login: o olho mostra e oculta a senha sem apagar, enviar nem tirar o foco', async ({ page, backend }) => {
+  await page.goto('/admin/');
+  const field = page.getByLabel('Senha', { exact: true });
+  await page.getByLabel('E-mail').fill(backend.admin.email);
+  await field.fill(backend.admin.password);
+  await expect(field).toHaveAttribute('type', 'password');
+  await field.evaluate(element => element.setSelectionRange(3, 3));
+  await page.getByRole('button', { name: 'Mostrar senha' }).click();
+  await expect(field).toHaveAttribute('type', 'text');
+  await expect(field).toHaveValue(backend.admin.password);
+  await expect(field).toBeFocused();
+  expect(await field.evaluate(element => element.selectionStart)).toBe(3);
+  await expect(page.locator('#reveal')).toHaveText('visibility_off');
+  await expect(page.getByRole('heading', { name: 'Entrar no painel' })).toBeVisible();
+  await page.getByRole('button', { name: 'Ocultar senha' }).press('Enter');
+  await expect(field).toHaveAttribute('type', 'password');
+  await expect(field).toHaveValue(backend.admin.password);
+  await expect(page.locator('#reveal')).toHaveText('visibility');
+  // Entra com a senha visível e com a tecla Enter do teclado.
+  await page.getByRole('button', { name: 'Mostrar senha' }).click();
+  await field.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Visão geral' })).toBeVisible();
+});
+
+test.describe('celular', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 664 } });
+  const inside = (page, selector, top, bottom) => expect.poll(() => page.locator(selector).evaluate((element, limits) => {
+    const box = element.getBoundingClientRect();
+    return box.top >= limits.top - 1 && box.bottom <= limits.bottom + 1;
+  }, { top, bottom }), { message: `${selector} entre ${top} e ${bottom}` }).toBe(true);
+  const noSideScroll = async page => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+
+  test('Android: teclado encolhe a página, o cartão não sai do lugar e nada fica encoberto', async ({ page }) => {
+    await page.goto('/admin/');
+    await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /interactive-widget=resizes-content/);
+    await expect(page.locator('#login input:focus')).toHaveCount(0);
+    for (const [width, full, open] of [[390, 664, 380], [360, 560, 300], [320, 480, 230]]) {
+      await page.setViewportSize({ width, height: full });
+      await page.evaluate(() => document.activeElement.blur());
+      const before = await page.locator('.access > .card').boundingBox();
+      await page.getByLabel('Senha', { exact: true }).tap();
+      await page.setViewportSize({ width, height: open });
+      await inside(page, '#password', 0, open);
+      await inside(page, '#login [type="submit"]', 0, open);
+      if (open === 380) expect((await page.locator('.access > .card').boundingBox()).y).toBe(before.y);
+      await page.getByLabel('E-mail').tap();
+      await inside(page, '[name="email"]', 0, open);
+      await noSideScroll(page);
+      await page.evaluate(() => document.activeElement.blur());
+      await page.setViewportSize({ width, height: full });
+      if (full >= 560) await expect.poll(async () => (await page.locator('.access > .card').boundingBox()).y).toBe(before.y);
+    }
+  });
+
+  // O navegador de teste não tem teclado: aqui a área visível do iPhone é simulada.
+  test('iPhone: teclado cobre a página, campo e botão continuam à vista, no login e no preço', async ({ page, backend }) => {
+    await page.addInitScript(() => {
+      const view = Object.assign(new EventTarget(), { height: innerHeight, width: innerWidth, offsetTop: 0, offsetLeft: 0, scale: 1 });
+      Object.defineProperty(window, 'visualViewport', { value: view, configurable: true });
+      window.keyboard = height => { view.height = innerHeight - height; view.dispatchEvent(new Event('resize')); };
+    });
+    await page.goto('/admin/');
+    const card = page.locator('.access > .card');
+    const before = await card.boundingBox();
+    await page.getByLabel('Senha', { exact: true }).tap();
+    await page.evaluate(() => window.keyboard(400));
+    await inside(page, '#password', 0, 264);
+    await inside(page, '#login [type="submit"]', 0, 264);
+    await page.getByLabel('E-mail').focus();
+    await inside(page, '[name="email"]', 0, 264);
+    await noSideScroll(page);
+    await page.evaluate(() => { document.activeElement.blur(); window.keyboard(0); });
+    await expect.poll(async () => (await card.boundingBox()).y).toBe(before.y);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+
+    await login(page, backend.admin, '#/precos');
+    await page.getByRole('button', { name: 'Alterar preço de 300 ml' }).tap();
+    await page.evaluate(() => window.keyboard(300));
+    await inside(page, '#price-form [name="price"]', 0, 364);
+    await inside(page, '#price-form [type="submit"]', 0, 364);
+    await page.goto('about:blank');
+    await page.goto('/admin/#/tamanhos');
+    await item(page, '300').getByRole('button', { name: /^Editar/ }).tap();
+    await page.getByLabel('Acompanhamentos inclusos').focus();
+    await page.evaluate(() => window.keyboard(300));
+    await inside(page, '#item-form [name="included_addons"]', 0, 364);
+    await inside(page, '#item-form [type="submit"]', 0, 364);
+  });
+});
+
+test('preços: tamanho, acompanhamento e complemento mudam só o próprio valor', async ({ page, backend }) => {
+  await login(page, backend.admin, '#/produtos');
+  // O caminho natural: abrir o produto e, dali, chegar aos preços.
+  await expect(item(page, 'tradicional')).toContainText('300 ml R$ 20,00 · 500 ml R$ 30,00');
+  await item(page, 'tradicional').getByRole('button', { name: /^Editar/ }).click();
+  await page.locator('#dialog').getByRole('button', { name: 'Alterar preços' }).click();
+  await expect(page.locator('#view h1')).toHaveText('Preços');
+  await expect(page.locator('#dialog')).toBeHidden();
+
+  const row = slug => page.locator(`[data-price="${slug}"]`);
+  const snapshot = () => backend.query("select slug, price::text, included_addons as extra, is_active, sort_order from sizes union all select slug, price::text, null, is_active, sort_order from addons order by sort_order, slug");
+  const before = await snapshot();
+  const change = async (slug, text) => {
+    await row(slug).getByRole('button', { name: /^Alterar preço/ }).click();
+    await page.getByLabel('Preço (R$)').fill(text);
+    await page.getByRole('button', { name: 'Salvar' }).click();
+  };
+  await change('300', '21,9');
+  await expect(page.locator('#toast')).toHaveText('Preço de 300 ml: R$ 21,90.');
+  await expect(row('300')).toContainText('R$ 21,90');
+  await expect(row('300')).toContainText('3 acompanhamentos inclusos');
+  await change('granola', 'R$ 3.05');
+  await expect(row('granola')).toContainText('R$ 3,05');
+  await change('kit', '1,00');
+  await expect(row('kit')).toContainText('R$ 1,00');
+  await change('700', '1.234,56');
+  await expect(row('700')).toContainText('R$ 1234,56');
+  const saved = { 300: '21.90', granola: '3.05', kit: '1.00', 700: '1234.56' };
+  expect(await snapshot()).toEqual(before.map(item => ({ ...item, price: saved[item.slug] ?? item.price })));
+  await page.reload();
+  await expect(row('300')).toContainText('R$ 21,90');
+
+  for (const [text, message] of [['vinte', 'Preço inválido'], ['-5', 'Preço inválido'], ['20,999', 'Preço inválido'], ['', 'Informe o preço'], ['0', 'Informe o preço']]) {
+    await change('300', text);
+    await expect(page.getByRole('alert')).toContainText(message);
+    page.once('dialog', dialog => dialog.accept());
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#dialog')).toBeHidden();
+  }
+  // Sem conexão: avisa, mantém o que foi digitado e grava na nova tentativa.
+  await page.route('**/rest/v1/sizes*', route => (route.request().method() === 'PATCH' ? route.abort() : route.fallback()));
+  await change('300', '22,00');
+  await expect(page.getByRole('alert')).toContainText('Sem conexão');
+  await expect(page.getByLabel('Preço (R$)')).toHaveValue('22,00');
+  await page.unroute('**/rest/v1/sizes*');
+  await page.getByRole('button', { name: 'Salvar' }).click();
+  await expect(row('300')).toContainText('R$ 22,00');
+});
+
+test('painel instalado usa a logo oficial e abre no painel', async ({ page, backend, browserName }) => {
+  await page.goto('/admin/');
+  const href = await page.evaluate(() => document.querySelector('link[rel="manifest"]').href);
+  const manifest = await (await page.request.get(href)).json();
+  expect(new URL(manifest.start_url, href).href).toBe(`${backend.url}/admin/`);
+  expect(new URL(manifest.scope, href).href).toBe(`${backend.url}/admin/`);
+  expect(manifest.icons.map(icon => `${icon.sizes} ${icon.purpose}`)).toEqual(['192x192 any', '512x512 any', '512x512 maskable']);
+  const store = await (await page.request.get('/manifest.webmanifest')).json();
+  expect(manifest.icons.map(icon => new URL(icon.src, href).href)).toEqual(store.icons.map(icon => new URL(icon.src, `${backend.url}/`).href));
+  const links = await page.evaluate(() => [...document.querySelectorAll('link[rel="apple-touch-icon"], link[rel="icon"]')].map(link => link.href));
+  expect(links).toHaveLength(3);
+  for (const url of [...links, ...manifest.icons.map(icon => new URL(icon.src, href).href)]) expect((await page.request.get(url)).status(), url).toBe(200);
+  if (browserName !== 'chromium') return;
+  // O próprio Chrome lê o manifesto, já com a política de segurança da página.
+  const client = await page.context().newCDPSession(page);
+  const read = await client.send('Page.getAppManifest');
+  expect(read.errors).toEqual([]);
+  expect(JSON.parse(read.data).name).toBe('Painel Açaí do Morada');
+  const { installabilityErrors } = await client.send('Page.getInstallabilityErrors');
+  expect(installabilityErrors.map(error => error.errorId).filter(id => id !== 'in-incognito')).toEqual([]);
 });

@@ -1,4 +1,5 @@
 import { createRow, currentAdmin, deleteRow, imageUrl, isConfigured, loadCatalog, moveRow, removeImage, saveRecipe, supabase, updateRow, uploadImage } from './api.js';
+import { isTouch, setupKeyboard } from './keyboard.js';
 import { errorMessage, escapeHtml as e, formatPrice, hideImpact, isOnSale, linkedItems, parseInteger, parsePrice, passwordProblem, pendingInfo, priceInput, publicStatus, recipeOf, sizeActivationProblem, whatsappDigits } from './rules.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -14,7 +15,7 @@ const sitePhotos = {
 };
 
 const kinds = {
-  products: { title: 'Produtos', icon: 'icecream', path: 'produtos', one: 'produto', add: 'Adicionar produto', text: 'Copos prontos do cardápio. O preço vem do tamanho escolhido pelo cliente.' },
+  products: { title: 'Produtos', icon: 'icecream', path: 'produtos', one: 'produto', add: 'Adicionar produto', text: 'Copos prontos do cardápio. O preço vem do tamanho escolhido pelo cliente; para mudar, use Preços.' },
   sizes: { title: 'Tamanhos e porções', icon: 'straighten', path: 'tamanhos', one: 'tamanho', add: 'Adicionar tamanho', text: 'Volume, peso do açaí, preço e quantos acompanhamentos estão inclusos.' },
   addons: { title: 'Adicionais', icon: 'cookie', path: 'adicionais', one: 'adicional', add: 'Adicionar item', text: 'Acompanhamentos ocupam as vagas inclusas do copo. Complementos são sempre cobrados.' },
   categories: { title: 'Categorias', icon: 'category', path: 'categorias', one: 'categoria', add: 'Adicionar categoria', text: 'Grupos de produtos e adicionais. Ocultar uma categoria tira da loja todos os itens dela.' }
@@ -44,7 +45,7 @@ function toast(message, isError = false) {
 
 function accessPage(title, body) {
   document.title = `${title} — Açaí do Morada`;
-  root.innerHTML = `<main class="min-h-screen bg-light-primary flex items-center justify-center p-gutter-md">
+  root.innerHTML = `<main class="access bg-light-primary">
     <div class="card w-full max-w-md p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
       <div class="flex items-center gap-gutter-sm">${logo}<span class="font-headline text-title-lg text-light-primary">Açaí do Morada</span></div>
       <h1 class="font-headline text-headline-md text-light-primary">${title}</h1>${body}
@@ -78,7 +79,8 @@ function showLogin() {
     ${loginNotice ? `<p role="alert" class="rounded-lg bg-light-secondary-container p-gutter-md font-body text-body-md">${e(loginNotice)}</p>` : ''}
     <form id="login" class="flex flex-col gap-gutter-md">
       <label class="field">E-mail<input name="email" type="email" autocomplete="username" required></label>
-      <label class="field">Senha<input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="field"><label for="password">Senha</label>
+        <div class="password"><input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" id="reveal" aria-label="Mostrar senha" aria-controls="password" class="btn-icon">${icon('visibility')}</button></div></div>
       ${formError}
       <button type="submit" class="btn-primary">${icon('login', 'text-title-md')}Entrar</button>
       <button type="button" id="forgot" class="btn text-light-secondary">Esqueci minha senha</button>
@@ -89,7 +91,22 @@ function showLogin() {
     if (error) throw error;
   });
   $('#forgot').addEventListener('click', showForgot);
-  $('#login').elements.email.focus();
+  setupReveal($('#reveal'), $('#password'));
+  // No celular, focar sozinho abriria o teclado antes de a pessoa ver a tela.
+  if (!isTouch()) $('#login').elements.email.focus();
+}
+
+function setupReveal(button, field) {
+  // Sem tirar o foco do campo: o teclado do celular continua aberto.
+  button.addEventListener('mousedown', event => event.preventDefault());
+  button.addEventListener('click', () => {
+    const { selectionStart, selectionEnd } = field;
+    const show = field.type === 'password';
+    field.type = show ? 'text' : 'password';
+    button.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+    button.innerHTML = icon(show ? 'visibility_off' : 'visibility');
+    if (document.activeElement === field) field.setSelectionRange(selectionStart, selectionEnd);
+  });
 }
 
 function showForgot() {
@@ -168,6 +185,7 @@ async function enter() {
 function routes() {
   return [
     { path: 'visao-geral', title: 'Visão geral', icon: 'dashboard', render: overview },
+    { path: 'precos', title: 'Preços', icon: 'shopping_bag', render: pricesPage },
     ...Object.entries(kinds).map(([kind, info]) => ({ ...info, kind, render: () => catalogPage(kind) })),
     ...(isOwner() ? [{ path: 'administradores', title: 'Administradores', icon: 'group', render: adminsPage }] : []),
     { path: 'configuracoes', title: 'Configurações', icon: 'settings', render: settingsPage }
@@ -249,6 +267,39 @@ function overview() {
     </section>`;
 }
 
+/* ---------- Preços ---------- */
+
+const includedText = count => (count === null ? 'Inclusos não informados' : count === 1 ? '1 acompanhamento incluso' : `${count} acompanhamentos inclusos`);
+const priceGroups = () => [
+  { kind: 'sizes', title: 'Tamanhos', text: 'Preço do copo. Vale para todos os produtos vendidos naquele tamanho.', items: state.sizes, detail: item => includedText(item.included_addons) },
+  { kind: 'addons', title: 'Acompanhamentos', text: 'Preço de cada porção além das inclusas no copo.', items: addonGroup(true), detail: item => item.portion_label },
+  { kind: 'addons', title: 'Complementos', text: 'Preço cobrado sempre que o cliente escolher.', items: addonGroup(false), detail: item => item.portion_label }
+];
+
+function pricesPage() {
+  const row = (kind, item, detail) => `<li data-price="${e(item.slug)}" class="row"><div class="row-main flex flex-col"><span class="font-title text-title-md">${e(item.name)}</span>${detail ? `<span class="hint">${e(detail)}</span>` : ''}</div>
+    <div class="row-info"><span class="font-title text-title-md text-light-primary tabular-nums">${formatPrice(item.price, 'Sem preço')}</span>${statusBadge(kind, item)}</div>
+    <div class="row-actions"><button type="button" data-action="price" data-kind="${kind}" data-id="${item.id}" data-focus="price-${item.id}" aria-label="Alterar preço de ${e(item.name)}" class="btn-soft">${icon('edit', 'text-title-md')}Alterar preço</button></div></li>`;
+  return `${heading('Preços', 'Todos os valores da loja em um só lugar. Mudanças chegam à loja em até um minuto.')}
+    ${priceGroups().filter(group => group.items.length).map(({ kind, title, text, items, detail }) => `<section class="flex flex-col gap-gutter-md"><div><h2 class="font-headline text-title-lg text-light-primary">${title}</h2><p class="hint">${text}</p></div>
+      <ul class="card divide-y divide-light-outline-variant/30">${items.map(item => row(kind, item, detail(item))).join('')}</ul></section>`).join('') || '<p class="card p-gutter-xl text-center font-body text-body-md">Cadastre um tamanho para definir o preço.</p>'}`;
+}
+
+function openPrice(kind, item) {
+  const { text } = priceGroups().find(group => group.kind === kind && group.items.some(row => row.id === item.id));
+  openDialog(`<form id="price-form" class="p-gutter-lg flex flex-col gap-gutter-md" novalidate><h2 id="dialog-title" class="font-headline text-title-lg text-light-primary break-words">Preço de ${e(item.name)}</h2>
+    <p class="font-body text-body-md">${text}</p>${priceField(item, kind)}${formError}
+    <div class="flex flex-wrap justify-end gap-gutter-sm"><button type="button" data-close class="btn-soft">Cancelar</button><button type="submit" class="btn-primary">${icon('save', 'text-title-md')}Salvar</button></div></form>`);
+  $('#price-form').elements.price.select();
+  submitItem($('#price-form'), kind, item, async fields => {
+    const price = parsePrice(fields.price.value);
+    const problem = kind === 'sizes' && item.is_active && sizeActivationProblem({ ...item, price });
+    if (problem) throw new Error(problem);
+    await updateRow(kind, item, { price });
+    return `Preço de ${item.name}: ${formatPrice(price)}.`;
+  });
+}
+
 /* ---------- Catálogo ---------- */
 
 function photo(kind, item, classes) {
@@ -276,7 +327,7 @@ const info = text => `<span class="font-body text-body-md text-light-on-surface-
 const rowInfo = {
   products: item => {
     const recipe = recipeOf(state, item.id).map(id => state.addons.find(addon => addon.id === id)?.name).filter(Boolean);
-    return `${item.badge ? `<span class="badge bg-tropical-yellow text-on-tropical-yellow">${e(item.badge)}</span>` : ''}${categoryName(item) ? info(e(categoryName(item))) : ''}${info(recipe.length ? e(recipe.join(', ')) : 'Sem acompanhamentos na receita')}`;
+    return `${item.badge ? `<span class="badge bg-tropical-yellow text-on-tropical-yellow">${e(item.badge)}</span>` : ''}${categoryName(item) ? info(e(categoryName(item))) : ''}${info(e(productPrices()))}${info(recipe.length ? e(recipe.join(', ')) : 'Sem acompanhamentos na receita')}`;
   },
   sizes: item => `<span class="font-title text-title-md text-light-primary tabular-nums">${formatPrice(item.price, 'Sem preço')}</span>${info(item.included_addons === null ? 'Inclusos não informados' : item.included_addons === 1 ? '1 incluso' : `${item.included_addons} inclusos`)}${info(item.acai_grams === null ? 'Peso não informado' : `${item.acai_grams} g de açaí`)}`,
   categories: item => { const count = linkedItems(state, item.id).length; return info(count === 1 ? '1 item vinculado' : `${count} itens vinculados`); }
@@ -363,7 +414,10 @@ function closeDialog(force = false) {
 dialog.addEventListener('close', () => { dialog.innerHTML = ''; if (opener) $(`[data-focus="${CSS.escape(opener)}"]`)?.focus(); });
 dialog.addEventListener('cancel', event => { event.preventDefault(); closeDialog(); });
 dialog.addEventListener('input', () => { dirty = true; });
-dialog.addEventListener('click', event => { if (event.target.closest('[data-close]')) closeDialog(); });
+dialog.addEventListener('click', event => { 
+  if (event.target.closest('[data-close], [data-prices]')) closeDialog();
+  if (event.target.closest('[data-prices]') && !dialog.open) location.hash = '#/precos';
+});
 
 function confirmDialog({ title, text, button, danger, action }) {
   openDialog(`<div class="p-gutter-lg flex flex-col gap-gutter-md"><h2 id="dialog-title" class="font-headline text-title-lg text-light-primary">${e(title)}</h2><p class="font-body text-body-md">${e(text)}</p>
@@ -372,7 +426,8 @@ function confirmDialog({ title, text, button, danger, action }) {
 }
 
 const input = (label, name, value, attributes = '', hint = '') => `<label class="field">${label}<input name="${name}" value="${e(value)}" ${attributes}>${hint ? `<span class="hint">${hint}</span>` : ''}</label>`;
-const priceField = item => input('Preço (R$)', 'price', priceInput(item.price), 'inputmode="decimal" autocomplete="off" placeholder="0,00"', 'Vazio aparece como “Consulte”.');
+const priceField = (item, kind) => input('Preço (R$)', 'price', priceInput(item.price), 'inputmode="decimal" autocomplete="off" placeholder="0,00"', kind === 'sizes' ? 'Obrigatório para o tamanho aparecer na loja.' : 'Vazio aparece como “Consulte”; zero, como “Grátis”.');
+const productPrices = () => state.sizes.filter(size => size.is_active).map(size => `${size.name} ${formatPrice(size.price)}`.replaceAll(' ', '\u00a0')).join(' · ') || 'Nenhum tamanho visível';
 const descriptionField = item => `<label class="field">Descrição<textarea name="description" rows="2" maxlength="500">${e(item.description)}</textarea></label>`;
 const categoryField = item => state.categories.length ? `<label class="field">Categoria<select name="category_id"><option value="">Sem categoria</option>${state.categories.map(category => `<option value="${category.id}" ${category.id === item.category_id ? 'selected' : ''}>${e(category.name)}${category.is_active ? '' : ' (oculta)'}</option>`).join('')}</select></label>` : '';
 const imageField = (kind, item) => `<fieldset class="flex flex-wrap items-center gap-gutter-md">${photo(kind, item, 'w-20 h-20 rounded-lg shrink-0')}
@@ -382,14 +437,15 @@ const imageField = (kind, item) => `<fieldset class="flex flex-wrap items-center
 
 const formFields = {
   products: item => `${input('Nome', 'name', item.name, 'required maxlength="120"')}${descriptionField(item)}${input('Selo', 'badge', item.badge, 'maxlength="40"', 'Opcional. Exemplo: Mais pedido.')}${categoryField(item)}
+    <div class="rounded-lg bg-light-secondary-container p-gutter-md flex flex-col items-start gap-gutter-xs"><span class="font-label text-label-md">Preço por tamanho</span><span class="font-title text-title-md text-light-primary tabular-nums">${e(productPrices())}</span><span class="hint">O valor é o mesmo para todos os produtos do tamanho.</span><button type="button" data-prices class="btn-soft bg-light-surface-container-lowest">${icon('edit', 'text-title-md')}Alterar preços</button></div>
     <fieldset class="flex flex-col gap-gutter-sm"><legend class="font-label text-label-md mb-gutter-xs">Receita</legend><p class="hint">Cada item ocupa uma vaga inclusa do tamanho. O que passar é cobrado como extra.</p>
       <div class="flex flex-wrap gap-gutter-sm">${state.addons.filter(addon => addon.can_be_included || recipeOf(state, item.id).includes(addon.id)).map(addon => `<label class="inline-flex items-center gap-gutter-sm min-h-11 px-gutter-md rounded-full border border-light-outline-variant font-label text-label-md"><input type="checkbox" name="recipe" value="${addon.id}" ${recipeOf(state, item.id).includes(addon.id) ? 'checked' : ''} class="rounded text-light-primary">${e(addon.name)}${isOnSale(state, addon) ? '' : ' (oculto)'}</label>`).join('') || '<span class="hint">Cadastre acompanhamentos primeiro.</span>'}</div></fieldset>
     ${imageField('products', item)}`,
   sizes: item => `${input('Nome', 'name', item.name, 'required maxlength="80" placeholder="300 ml"')}${descriptionField(item)}
-    <div class="grid sm:grid-cols-2 gap-gutter-md">${input('Volume (ml)', 'volume_ml', item.volume_ml, 'required inputmode="numeric"')}${input('Peso do açaí (g)', 'acai_grams', item.acai_grams, 'inputmode="numeric"', 'Vai na mensagem do pedido. Vazio não aparece.')}${priceField(item)}${input('Acompanhamentos inclusos', 'included_addons', item.included_addons, 'inputmode="numeric"')}</div>`,
+    <div class="grid sm:grid-cols-2 gap-gutter-md">${input('Volume (ml)', 'volume_ml', item.volume_ml, 'required inputmode="numeric"')}${input('Peso do açaí (g)', 'acai_grams', item.acai_grams, 'inputmode="numeric"', 'Vai na mensagem do pedido. Vazio não aparece.')}${priceField(item, 'sizes')}${input('Acompanhamentos inclusos', 'included_addons', item.included_addons, 'inputmode="numeric"')}</div>`,
   addons: item => `${input('Nome', 'name', item.name, 'required maxlength="80"')}
     <label class="field">Tipo<select name="can_be_included"><option value="true" ${item.can_be_included === false ? '' : 'selected'}>Acompanhamento: pode ocupar vaga inclusa</option><option value="false" ${item.can_be_included === false ? 'selected' : ''}>Complemento: sempre cobrado</option></select></label>
-    <div class="grid sm:grid-cols-2 gap-gutter-md">${priceField(item)}${input('Porção', 'portion_label', item.portion_label, 'maxlength="80"', 'Opcional. Exemplo: 30 g.')}</div>${categoryField(item)}${imageField('addons', item)}`,
+    <div class="grid sm:grid-cols-2 gap-gutter-md">${priceField(item, 'addons')}${input('Porção', 'portion_label', item.portion_label, 'maxlength="80"', 'Opcional. Exemplo: 30 g.')}</div>${categoryField(item)}${imageField('addons', item)}`,
   categories: item => `${input('Nome', 'name', item.name, 'required maxlength="80"')}${descriptionField(item)}`
 };
 
@@ -449,9 +505,15 @@ function openForm(kind, item) {
     <div class="p-gutter-lg flex flex-col gap-gutter-md">${formFields[kind](item)}
       <label class="flex items-start gap-gutter-sm font-label text-label-lg"><input name="is_active" type="checkbox" ${item.is_active ? 'checked' : ''} class="mt-0.5 w-5 h-5 rounded text-light-primary"><span>Exibir na loja${impact ? `<span class="hint block">Ao ocultar: ${e(impact)}</span>` : ''}</span></label></div>
     <div class="sticky bottom-0 bg-light-surface-container-lowest flex flex-col gap-gutter-sm px-gutter-lg py-gutter-md border-t border-light-outline-variant/40">${formError}<div class="flex flex-wrap justify-end gap-gutter-sm"><button type="button" data-close class="btn-soft">Cancelar</button><button type="submit" class="btn-primary">${icon('save', 'text-title-md')}Salvar</button></div></div></form>`);
-  $('#item-form').elements.name.focus();
-  onSubmit($('#item-form'), async fields => {
-    try { await saveItem(kind, item, fields); }
+  if (!isTouch()) $('#item-form').elements.name.focus();
+  submitItem($('#item-form'), kind, item, async fields => { await saveItem(kind, item, fields); return 'Salvo.'; });
+}
+
+// Grava, fecha a janela e relê do banco. Em caso de erro, mantém a janela aberta com o que foi digitado.
+function submitItem(form, kind, item, save) {
+  onSubmit(form, async fields => {
+    let success;
+    try { success = await save(fields); }
     catch (error) {
       if (!error.partial) {
         // Conflito ou acesso revogado: relê, para a próxima tentativa partir do dado atual.
@@ -465,7 +527,7 @@ function openForm(kind, item) {
       return run(() => { throw error; });
     }
     closeDialog(true);
-    await run(async () => {}, 'Salvo.');
+    await run(async () => {}, success);
   });
 }
 
@@ -490,6 +552,7 @@ root.addEventListener('click', event => {
   if (kind === 'admin_users') return changeAdmin(action, state.admins.find(row => row.user_id === id));
   const item = state[kind].find(row => row.id === id);
   if (action === 'edit') openForm(kind, { ...item });
+  if (action === 'price') openPrice(kind, { ...item });
   if (action === 'toggle') toggle(kind, item);
   if (action === 'up' || action === 'down') run(() => moveRow(kind, kind === 'addons' ? addonGroup(item.can_be_included) : state[kind], id, action === 'up' ? -1 : 1), 'Ordem atualizada.');
   if (action === 'delete') confirmDialog({ title: `Excluir ${item.name}?`, text: 'A exclusão é definitiva. Para tirar da loja e poder voltar depois, use Ocultar.', button: 'Excluir', danger: true, action: () => run(() => deleteRow(kind, item), `${item.name} foi excluído.`) });
@@ -564,6 +627,7 @@ function setupSettings() {
 
 /* ---------- Início ---------- */
 
+setupKeyboard();
 window.addEventListener('hashchange', () => {
   search = '';
   filter = 'all';

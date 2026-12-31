@@ -222,3 +222,23 @@ test('teclado não perde o lugar quando o cardápio muda', async ({ page, backen
   await expect(page.locator('[data-size-id="300"]')).toContainText('R$ 26,00');
   await expect(page.locator('[data-topping="granola"]')).toBeFocused();
 });
+
+test('preço alterado na página Preços chega à loja aberta e ao pedido', async ({ page, context, backend }) => {
+  await openStore(page);
+  await expect(page.locator('#summary-total')).toHaveText('R$ 20,00');
+  const panel = await context.newPage();
+  await login(panel, backend.admin, '#/precos');
+  for (const [slug, price, shown] of [['300', '21,90', 'R$ 21,90'], ['granola', '3,05', 'R$ 3,05']]) {
+    await panel.locator(`[data-price="${slug}"]`).getByRole('button').click();
+    await panel.getByLabel('Preço (R$)').fill(price);
+    await panel.getByRole('button', { name: 'Salvar' }).click();
+    await expect(panel.locator(`[data-price="${slug}"]`)).toContainText(shown);
+  }
+  await nextCheck(page);
+  await expect(page.locator('[data-size-id="300"]')).toContainText('R$ 21,90');
+  await expect(page.locator('[data-size-id="300"]')).toContainText('3 acompanhamentos inclusos');
+  await expect(page.locator('[data-size-id="500"]')).toContainText('R$ 30,00');
+  await expect(page.locator('[data-topping="granola"]')).toContainText('R$ 3,05');
+  await expect(page.locator('#summary-total')).toHaveText('R$ 21,90');
+  expect(new URL(await page.locator('#whatsapp-checkout-btn').getAttribute('href')).searchParams.get('text')).toContain('21,90');
+});

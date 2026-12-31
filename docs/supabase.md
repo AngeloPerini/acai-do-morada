@@ -204,6 +204,8 @@ Endereço: `/admin/`, dentro do site. Não há link para ele na loja nem cadastr
 - **Sessão:** fica só na aba e termina quando ela é fechada. O domínio `github.io` é compartilhado com outros sites da conta, por isso o login não é guardado de forma permanente.
 - **Permissões:** o banco decide a cada operação. Uma conta desativada perde o acesso na próxima ação.
 - **Dois administradores ao mesmo tempo:** se um item mudou enquanto o outro editava, o painel avisa em vez de sobrescrever.
+- **Preços:** a página Preços reúne tamanhos, acompanhamentos e complementos. Produto não tem preço próprio: vale o do tamanho escolhido.
+- **Instalar no celular:** abra `/admin/` e instale por ali. O painel tem manifesto próprio (`admin/painel.webmanifest`) e vira um aplicativo separado da loja.
 - **Fotos:** são reduzidas no navegador para até 1200 px, sem os metadados do celular.
 - **Ainda não faz:** trocar a logo e convidar administradores. As contas são criadas pela seção 4.
 

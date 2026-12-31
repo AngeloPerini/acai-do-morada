@@ -34,7 +34,7 @@ function adminPolicy(env) {
   if (key.startsWith('sb_secret_') || role === 'service_role') throw new Error('VITE_SUPABASE_PUBLISHABLE_KEY contém uma chave secreta. Use a chave pública.');
   if (Boolean(env.VITE_SUPABASE_URL) !== Boolean(key)) throw new Error('Informe VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY juntas, ou nenhuma das duas.');
   const supabase = env.VITE_SUPABASE_URL ? new URL(env.VITE_SUPABASE_URL).origin : '';
-  return `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: ${supabase}; connect-src 'self' ${supabase}; base-uri 'none'; form-action 'none'`;
+  return `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self' data: ${supabase}; connect-src 'self' ${supabase}; base-uri 'none'; form-action 'none'`;
 }
 
 const env = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), 'VITE_');
@@ -56,6 +56,7 @@ export default defineConfig({
         assetFileNames: asset => {
           const name = asset.names?.[0] || '';
           if (rootFiles.includes(name)) return '[name][extname]';
+          if (name === 'painel.webmanifest') return 'admin/[name][extname]';
           if (/^icon-.*\.png$/.test(name)) return 'icons/[name][extname]';
           if (/\.(png|webp)$/.test(name)) return 'images/[name][extname]';
           if (name.endsWith('.woff2')) return 'fonts/[name][extname]';

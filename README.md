@@ -65,4 +65,6 @@ Os caminhos de imagens, JavaScript, CSS e fontes são relativos e funcionam tamb
 
 No Android, use o botão “Instalar na tela inicial” do rodapé ou o menu do navegador. No iPhone, abra no Safari e toque em Compartilhar → Adicionar à Tela de Início. É preciso HTTPS (o GitHub Pages já oferece) ou `localhost`.
 
+O painel é um aplicativo separado, instalado a partir de `/admin/`. Quem o instalou antes de ele ter manifesto ficou com um ícone genérico ("V", de "Visão geral"): remova esse atalho e instale de novo.
+
 O Service Worker guarda apenas a página inicial, estilos, scripts, fontes, ícones e fotos. Ele ignora `/admin/`, outros domínios (Supabase, WhatsApp), requisições com credenciais e respostas `no-store` ou `private`. A página busca a rede primeiro, então novos preços aparecem assim que há conexão.
